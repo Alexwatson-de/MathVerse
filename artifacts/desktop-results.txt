@@ -1,4 +1,8 @@
 No errors detected in compressed data of artifacts/MathVerse-macOS-arm64.zip.
-29d41456879839546a127d73b9f49e2c28a7487eb57b76c2f0685e8efcf33dc1  artifacts/MathVerse-macOS-arm64.zip
+d94890dfbb09a0584c699825afa08b019eeae15a3a72ff937b85945e0381d298  artifacts/MathVerse-macOS-arm64.zip
+Learn mode with the bundled natural voice, subtitle: Some stretches climb steeply, others are almost flat.
+failed blob:mathverse://local/f292cfa7-5884-4e2d-8e71-ca44ff8d494e { errorText: 'net::ERR_ABORTED' }
+Desktop video export: video:h264, audio:aac 22.93 s, 2602816 bytes
 6 frames exported
-Desktop 3D Concept Explorer (scene coverage 5.1%), canvas, numerical worker, edit, save/reload, symbolic worker, 3D and PNG sequence: passed mathverse://local/index.html
+Desktop narrated lesson (bundled natural voice Heart), narrated MP4 export, 3D Concept Explorer (scene coverage 5.1%), canvas, numerical worker, edit, save/reload, symbolic worker, 3D and PNG sequence: passed mathverse://local/index.html
+EXIT 0

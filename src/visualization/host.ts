@@ -21,8 +21,18 @@ export type Draggable = {
   end?: () => void
 }
 type Tween = { from: View; to: View; start: number; duration: number }
+/** Optional Host settings. The defaults keep the interactive viewport behaviour. */
+export type HostOptions = {
+  /** Fixed device pixel ratio (e.g. 1 for video frames of an exact size). Default: devicePixelRatio, capped by quality. */
+  pixelRatio?: number
+  /** false: no orbit controls, picking, render loop or CSS label layer – frames are drawn with renderNow(). Default true. */
+  interactive?: boolean
+  /** Keep the WebGL drawing buffer after compositing (to read pixels outside the render call). Default false. */
+  preserveDrawingBuffer?: boolean
+}
 
 const tmp = new THREE.Vector3()
+const tmpSize = new THREE.Vector2()
 const smooth = (x: number) => x * x * (3 - 2 * x)
 
 /**
@@ -57,10 +67,16 @@ export class Host {
   private pointer = new THREE.Vector2()
   private quality: Quality
   private radius = 8
+  private readonly interactive: boolean
 
-  constructor(private el: HTMLElement, quality: Quality) {
+  constructor(private el: HTMLElement, quality: Quality, private options: HostOptions = {}) {
     this.quality = quality
-    const renderer = (this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }))
+    this.interactive = options.interactive !== false
+    const renderer = (this.renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: !!options.preserveDrawingBuffer,
+    }))
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.05
     renderer.shadowMap.type = THREE.PCFShadowMap
@@ -69,7 +85,7 @@ export class Host {
     renderer.domElement.setAttribute('role', 'img')
     el.append(renderer.domElement)
     this.labels.domElement.className = 'mv3dLabels'
-    el.append(this.labels.domElement)
+    if (this.interactive) el.append(this.labels.domElement)
 
     const pmrem = new THREE.PMREMGenerator(renderer)
     this.env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
@@ -108,23 +124,26 @@ export class Host {
       this.onUserCamera?.()
     })
     controls.addEventListener('change', () => (this.dirty = true))
+    controls.enabled = this.interactive
 
     const c = renderer.domElement
-    c.addEventListener('pointerdown', this.pointerDown)
-    c.addEventListener('pointermove', this.pointerMove)
-    c.addEventListener('pointerup', this.pointerUp)
-    c.addEventListener('pointercancel', this.pointerUp)
+    if (this.interactive) {
+      c.addEventListener('pointerdown', this.pointerDown)
+      c.addEventListener('pointermove', this.pointerMove)
+      c.addEventListener('pointerup', this.pointerUp)
+      c.addEventListener('pointercancel', this.pointerUp)
+    }
 
     this.setQuality(quality)
     this.observer = new ResizeObserver(() => this.resize())
     this.observer.observe(el)
     this.resize()
-    this.raf = requestAnimationFrame(this.tick)
+    if (this.interactive) this.raf = requestAnimationFrame(this.tick)
   }
 
   setQuality(q: Quality) {
     this.quality = q
-    this.renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, q === 'high' ? 2 : 1))
+    this.renderer.setPixelRatio(this.options.pixelRatio ?? Math.min(globalThis.devicePixelRatio || 1, q === 'high' ? 2 : 1))
     this.renderer.shadowMap.enabled = q === 'high'
     this.key.castShadow = q === 'high'
     this.scene.traverse((o) => {
@@ -204,7 +223,23 @@ export class Host {
     this.frames++
     if (this.selection.visible) this.selection.update()
     this.renderer.render(this.scene, this.camera)
-    this.labels.render(this.scene, this.camera)
+    if (this.interactive) this.labels.render(this.scene, this.camera)
+  }
+
+  /** Draw one frame synchronously (resizing first if the container changed). Used by the offline video renderer. */
+  renderNow() {
+    const w = Math.max(1, this.el.clientWidth),
+      h = Math.max(1, this.el.clientHeight)
+    const size = this.renderer.getSize(tmpSize)
+    if (size.x !== w || size.y !== h) this.resize()
+    this.dirty = false
+    this.render()
+  }
+
+  /** Stop the on-demand render loop (renderNow() still works). */
+  stopLoop() {
+    cancelAnimationFrame(this.raf)
+    this.raf = 0
   }
 
   private tick = (now: number) => {
@@ -290,7 +325,7 @@ export class Host {
   }
 
   dispose() {
-    cancelAnimationFrame(this.raf)
+    this.stopLoop()
     this.observer.disconnect()
     this.controls.dispose()
     const c = this.renderer.domElement

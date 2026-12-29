@@ -1,5 +1,7 @@
 import { _electron as electron } from '@playwright/test'
-import { mkdtemp, rm, readFile } from 'node:fs/promises'
+import { mkdtemp, rm, readFile, stat } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { unzipSync } from 'three/addons/libs/fflate.module.js'
@@ -17,9 +19,57 @@ try {
     if (m.type() === 'error') console.log(m.text().slice(0, 150))
   })
   p.on('requestfailed', (r) => console.log('failed', r.url(), r.failure()))
-  // The packaged app opens on the 3D Concept Explorer: WebGL scene, playback and a pixel check.
+  const waitFile = async (file) => {
+    for (let i = 0; i < 200; ++i) {
+      try {
+        const s = await stat(file)
+        if (s.size > 0) return s.size
+      } catch {}
+      await new Promise((r) => setTimeout(r, 100))
+    }
+    return 0
+  }
+  // The packaged app opens on a narrated lesson in Learn mode. Its natural voice ships inside the app:
+  // the lesson can only advance past the first sentence once the voice has synthesized it, offline.
   await p.waitForFunction(() => !!window.__mv3d?.concept, null, { timeout: 30000 })
+  await p.locator('.mvStart').waitFor()
+  await p.locator('.mvStart small', { hasText: 'Heart · natural voice' }).waitFor({ timeout: 60000 })
+  await p.getByRole('button', { name: 'Start lesson', exact: true }).click()
+  await p.locator('.mvSubtitle').waitFor({ timeout: 60000 })
+  await p.waitForFunction(() => {
+    const [m, s] = document.querySelector('[aria-label="Lesson position"]').textContent.split('/')[0].trim().split(':')
+    return +m * 60 + +s >= 4 && !document.querySelector('.mvWaiting')
+  }, null, { timeout: 90000 })
+  const subtitle = await p.locator('.mvSubtitle').innerText()
+  console.log('Learn mode with the bundled natural voice, subtitle:', subtitle)
   await p.getByRole('button', { name: 'Pause', exact: true }).click()
+  // Create a short narrated video (intro and result scenes) and check both streams in the file.
+  await p.getByRole('button', { name: 'Create video' }).click()
+  const studio = p.getByRole('dialog', { name: 'Create explanation video' })
+  await studio.getByRole('radio', { name: '720p' }).click()
+  await studio.getByText('Natural voice ready').waitFor({ timeout: 60000 })
+  const boxes = studio.getByRole('checkbox', { name: /^Include / })
+  for (let i = 0, n = await boxes.count(); i < n; i++) await boxes.nth(i).uncheck()
+  await studio.getByRole('button', { name: /^Export MP4/ }).click()
+  await studio.getByRole('button', { name: /^Download MP4/ }).waitFor({ timeout: 180000 })
+  const video = join(dir, 'lesson.mp4')
+  await app.evaluate(({ session }, file) => {
+    session.defaultSession.once('will-download', (_event, item) => item.setSavePath(file))
+  }, video)
+  await studio.getByRole('button', { name: /^Download MP4/ }).click()
+  const bytes = await waitFile(video)
+  if (!bytes) throw Error('The narrated video was not saved')
+  const ffprobe = ['/opt/homebrew/bin/ffprobe', '/usr/local/bin/ffprobe'].find(existsSync)
+  if (ffprobe) {
+    const info = JSON.parse(execFileSync(ffprobe, ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', video]).toString())
+    const kinds = info.streams.map((s) => `${s.codec_type}:${s.codec_name}`)
+    console.log('Desktop video export:', kinds.join(', '), `${(+info.format.duration).toFixed(2)} s, ${bytes} bytes`)
+    if (!kinds.some((k) => k.startsWith('video:')) || !kinds.some((k) => k.startsWith('audio:'))) throw Error('Video must contain picture and sound: ' + kinds)
+  }
+  await studio.getByRole('button', { name: 'Close video studio' }).click()
+  // Interactive mode: the original explorer with WebGL scene, playback and a pixel check.
+  await p.getByRole('tab', { name: 'Interactive' }).click()
+  await p.getByRole('button', { name: 'Play', exact: true }).waitFor()
   await p.getByLabel('Scrub timeline').fill('14')
   await p.waitForTimeout(500)
   const lit = await p.evaluate(async () => {
@@ -78,7 +128,7 @@ try {
   if (!data || Object.keys(unzipSync(await readFile(file))).length !== 6)
     throw Error('Expected six exported frames')
   console.log(
-    `Desktop 3D Concept Explorer (scene coverage ${(lit * 100).toFixed(1)}%), canvas, numerical worker, edit, save/reload, symbolic worker, 3D and PNG sequence: passed`,
+    `Desktop narrated lesson (bundled natural voice Heart), narrated MP4 export, 3D Concept Explorer (scene coverage ${(lit * 100).toFixed(1)}%), canvas, numerical worker, edit, save/reload, symbolic worker, 3D and PNG sequence: passed`,
     p.url(),
   )
 } finally {

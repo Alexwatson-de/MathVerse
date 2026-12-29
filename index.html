@@ -6,6 +6,18 @@
     <meta name="theme-color" content="#101216" />
     <link rel="icon" href="./mark.svg" />
     <title>MathVerse · Mathematical Canvas</title>
+    <script>
+      // Static hosts without COOP/COEP headers (GitHub Pages): a pass-through service worker adds them so
+      // the natural voice can use WebAssembly threads. Reloads once when it first takes control.
+      if (location.protocol === 'https:' && !self.crossOriginIsolated && !/^((?!chrome|android).)*safari/i.test(navigator.userAgent) && 'serviceWorker' in navigator && !sessionStorage.getItem('mv-coi')) {
+        navigator.serviceWorker.register('./coi-sw.js').then((r) => {
+          if (!navigator.serviceWorker.controller && (r.active || r.installing || r.waiting)) {
+            sessionStorage.setItem('mv-coi', '1')
+            navigator.serviceWorker.addEventListener('controllerchange', () => location.reload())
+          }
+        }, () => undefined)
+      }
+    </script>
   </head>
   <body style="margin: 0; background: #101216">
     <div id="root"></div>

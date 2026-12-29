@@ -44,11 +44,12 @@ export function Viewport({ concept, values, frame, options, camera, setParam, on
   const rebuilds = useRef(0)
 
   useLayoutEffect(() => {
+    let mine: Window['__mv3d']
     try {
       const h = (host.current = new Host(el.current!, options.quality))
       h.onInspect = inspect
       h.onUserCamera = () => latest.current.onUserCamera()
-      window.__mv3d = {
+      window.__mv3d = mine = {
         stats: () => h.stats(),
         snapshot: () => h.snapshot(),
         concept: '',
@@ -71,7 +72,7 @@ export function Viewport({ concept, values, frame, options, camera, setParam, on
       scene.current = null
       host.current?.dispose()
       host.current = null
-      delete window.__mv3d
+      if (window.__mv3d === mine) delete window.__mv3d
     }
   }, [])
 

@@ -85,6 +85,10 @@ export type Concept<D = any> = {
   kind: 'Proof' | 'Simulation' | 'Transformation' | 'Construction' | 'Experiment' | 'Accumulation'
   objective: string
   summary: string
+  /** A. What are we learning – one plain sentence for beginners. */
+  lead?: string
+  /** F. Where this is used in the real world (one or two sentences). */
+  application?: string
   /** Main formula (KaTeX). */
   formula: string
   /** Statements that a correct visualization must satisfy. */

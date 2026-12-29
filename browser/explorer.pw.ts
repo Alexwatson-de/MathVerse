@@ -7,6 +7,8 @@ test.describe.configure({ timeout: 90_000 })
 
 const errors = new WeakMap<Page, string[]>()
 test.beforeEach(async ({ page }) => {
+  // These workflows cover the Interactive mode (Learn mode, the default, is covered in learn.pw.ts).
+  await page.addInitScript(() => localStorage.setItem('mv3d-mode', 'explore'))
   const list: string[] = []
   errors.set(page, list)
   page.on('pageerror', (e) => list.push(e.message))

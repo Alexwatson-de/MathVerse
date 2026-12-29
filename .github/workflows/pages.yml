@@ -31,6 +31,15 @@ jobs:
       - run: npm ci
       - name: Reference tests (mathematics, scenes, engine)
         run: npm test
+      # The natural voices (Kokoro model + voice packs, Piper voice) are SHA-256 pinned downloads
+      # (scripts/fetch-tts.mjs); caching them avoids fetching ~150 MB from Hugging Face on every build.
+      - name: Cache speech models
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/tts/kokoro
+            public/tts/voices
+          key: tts-${{ hashFiles('scripts/fetch-tts.mjs') }}
       - name: Type-check and build
         run: npm run build
       - run: touch dist/.nojekyll

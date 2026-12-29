@@ -1,0 +1,98 @@
+{
+  "when": "2026-12-29T10:00:03.873Z",
+  "env": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+    "formats": {
+      "mp4": true,
+      "webm": true,
+      "audio": {
+        "mp4": "aac",
+        "webm": "opus"
+      }
+    }
+  },
+  "results": [
+    {
+      "job": "projectile-16x9-720p-quick",
+      "file": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/projectile-16x9-720p-quick.mp4",
+      "bytes": 8458183,
+      "mime": "video/mp4; codecs=\"avc1.640c1f, mp4a.40.2\"",
+      "videoCodec": "avc",
+      "audioCodec": "aac",
+      "timelineDuration": 94.873,
+      "fileDuration": 94.910688,
+      "frames": [
+        {
+          "scene": "components",
+          "t": 21.98,
+          "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/projectile-16x9-720p-quick-scene2-components.png"
+        },
+        {
+          "scene": "rise",
+          "t": 36.49,
+          "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/projectile-16x9-720p-quick-scene3-rise.png"
+        },
+        {
+          "scene": "fall",
+          "t": 65.25,
+          "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/projectile-16x9-720p-quick-scene5-fall.png"
+        },
+        {
+          "scene": "result",
+          "t": 87.88,
+          "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/projectile-16x9-720p-quick-scene7-result.png"
+        }
+      ],
+      "renderSeconds": 384.3,
+      "renderFps": 7.4,
+      "videoPhaseFps": 7.48,
+      "phases": {
+        "prepare": 0.14,
+        "audio": 3.57,
+        "video": 380.26,
+        "finalize": 0.17
+      },
+      "synthSeconds": 0,
+      "clips": 0,
+      "preview": "320x180",
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "94.866667"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "duration": "94.910687"
+        }
+      ],
+      "meanVolumeDb": -33.7,
+      "maxVolumeDb": -8.5,
+      "checks": {
+        "oneVideo": true,
+        "oneAudio": true,
+        "videoCodec": true,
+        "size": true,
+        "fps": true,
+        "audioCodec": true,
+        "sampleRate": true,
+        "duration": true,
+        "loud": true
+      },
+      "pass": true
+    }
+  ],
+  "errors": []
+}

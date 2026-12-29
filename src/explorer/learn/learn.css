@@ -1,0 +1,151 @@
+/* Learn / Present modes */
+.mvLearn{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;position:relative}
+.mvLearnBar{display:flex;align-items:center;gap:8px;height:52px;flex:none;padding:0 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.mvLearnTitle{min-width:0}
+.mvLearnTitle small{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mvLearnTitle h2{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mvModes{display:flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:10px;background:var(--rail)}
+.mvModes button{font-size:12.5px;padding:5px 12px;border-radius:7px;color:var(--dim)}
+.mvModes button.active{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+.mvMakeVideo{font-size:12.5px;padding:7px 12px;gap:6px;border:1px solid var(--line2)}
+.mvLearnBody{flex:1;min-height:0;display:flex;position:relative}
+.mvLearnStage{flex:1;min-width:0;display:flex;position:relative}
+.mvLearnStage .mv3dViewport{flex:1}
+.mvLearnSide{width:clamp(300px,26vw,380px);flex:none;overflow:auto;border-left:1px solid var(--line);background:var(--panel);padding:18px 20px 28px;display:flex;flex-direction:column;gap:16px}
+.mvStep small{font:11px var(--mono);color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.mvStep h3{font-size:19px;line-height:1.3;margin-top:4px}
+.mvGoal{padding:12px 14px;border-radius:10px;background:var(--rail);border:1px solid var(--line);display:grid;gap:4px}
+.mvGoal small{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em}
+.mvGoal p{margin:0 0 4px;font-size:13.5px;line-height:1.6;color:var(--fg)}
+.mvGoal.result{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.mvFormula{font-size:21px;overflow-x:auto;overflow-y:hidden;padding:12px 4px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mvNow{overflow-x:auto;padding:9px 11px;border-radius:9px;background:var(--rail);border:1px solid var(--line);font-size:14px}
+.mvNow small{display:block;margin-bottom:4px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em}
+.mvSay{font-size:15px;line-height:1.7;color:var(--dim)}
+.mvSay span{transition:color .25s}
+.mvSay .now{color:var(--fg);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 2px}
+.mvSay .said{color:var(--text)}
+.mvDetails summary{cursor:pointer;font-size:12.5px;color:var(--text);padding:6px 0}
+.mvDetails[open]{display:grid;gap:10px}
+
+/* Key values (shared with Interactive mode) */
+.mv3dValues.key{font-size:14px}
+.mv3dValues.key td{padding:8px 4px}
+.mv3dValues.key td:nth-child(2){font:15px var(--mono);color:var(--fg)}
+.mv3dValues td .approx{color:var(--dim);margin-right:2px}
+.mv3dValues tr.changed td,.mv3dDetail tr.changed td{animation:mvFlash 1.2s ease-out}
+@keyframes mvFlash{0%{background:color-mix(in srgb,#ffb369 30%,transparent)}100%{background:transparent}}
+.mv3dDetailGroups{display:grid;gap:12px}
+.mv3dDetailGroup>small{text-transform:uppercase;letter-spacing:.05em;font-size:10.5px}
+.mv3dDetail{font-size:12px;width:100%}
+.mv3dDetail td{padding:5px 4px;border-bottom:1px solid var(--line)}
+.mv3dDetail td:nth-child(2){text-align:right;font:12px var(--mono);color:var(--fg);white-space:nowrap}
+.mv3dDetail td:nth-child(3){text-align:right;width:1%}
+.mv3dDetail tr.emphasis td{color:var(--accent)}
+.mv3dLead{margin:0;font-size:13px;line-height:1.6;color:var(--text)}
+
+/* Overlays on the 3D view */
+.mvSubtitle{position:absolute;z-index:3;left:50%;bottom:max(5%,22px);transform:translateX(-50%);width:max-content;max-width:min(980px,86%);text-align:center;pointer-events:none}
+.mvSubtitle span{display:inline;font-size:clamp(17px,1.6vw,26px);line-height:1.5;font-weight:520;color:#fff;background:rgba(8,10,14,.78);padding:4px 12px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-shadow:0 1px 2px #000}
+.mvWaiting{position:absolute;z-index:3;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:7px;align-items:center;font-size:12.5px;padding:6px 12px;border-radius:999px;background:rgba(13,16,21,.86);border:1px solid var(--line2)}
+.spin{animation:mvSpin 1s linear infinite}
+@keyframes mvSpin{to{transform:rotate(360deg)}}
+.mvStart{position:absolute;z-index:4;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(ellipse at center,rgba(13,16,21,.7),rgba(13,16,21,.9))}
+.mvStart h3{font-size:clamp(24px,3vw,38px);font-weight:640}
+.mvStart .lead{max-width:640px;font-size:16px;line-height:1.6;color:var(--fg);margin:0}
+.mvStart .question{max-width:600px;font-size:15px;color:var(--accent);margin:0 0 8px}
+.mvStart small{color:var(--dim)}
+button.big{font-size:15px;padding:11px 20px;gap:8px;border-radius:11px}
+.mvEnd{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,86%);display:grid;gap:10px;padding:20px 22px;border-radius:14px;background:rgba(17,21,27,.95);border:1px solid var(--line2);box-shadow:0 18px 50px #0008;animation:mvIn .35s ease-out}
+@keyframes mvIn{from{opacity:0;transform:translate(-50%,-46%)}}
+.mvEnd>small,.mvEnd p small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.mvEnd b{font-size:16px;line-height:1.5}
+.mvEnd p{margin:0;font-size:13.5px;line-height:1.6;color:var(--text)}
+.mvEnd .formula{font-size:17px}
+.mvPresentHead{position:absolute;z-index:3;top:16px;left:16px;display:grid;gap:8px;max-width:min(620px,60%);font-size:15px;font-weight:560;pointer-events:none}
+.mvPresentHead>span{font:12px var(--mono);color:var(--accent)}
+.mvPresentFormula{padding:10px 14px;border-radius:11px;background:rgba(13,16,21,.78);border:1px solid var(--line2);font-size:19px;font-weight:400;overflow:hidden}
+
+/* Bottom lesson bar */
+.mvLessonBar{display:flex;align-items:center;gap:4px;flex:none;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel)}
+.mvLessonBar select{font-size:12px;padding:5px 6px}
+.mvLessonBar code{font:12px var(--mono);color:var(--text);margin:0 6px;white-space:nowrap}
+.mvLessonTrack{flex:1;min-width:120px;margin:0 8px;height:30px}
+.mvLessonTrack>button.done{color:var(--text)}
+.mvLessonBar.compact{border:0;padding:6px 0;background:none}
+.mvLessonBar.compact input[type=range]{flex:1}
+.mvLearn.present .mvLearnBar{position:absolute;z-index:5;left:0;right:0;top:0;background:rgba(17,21,27,.82);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+.mvLearn.present:hover .mvLearnBar,.mvLearn.present:focus-within .mvLearnBar{opacity:1}
+.mvLearn.present .mvLearnBar~.mvLearnBody .mvPresentHead{top:62px}
+
+/* Transcript and popovers */
+.mvTranscript{position:absolute;z-index:6;right:0;top:0;bottom:0;width:min(420px,92%);overflow:auto;padding:14px 18px 30px;background:var(--float);border-left:1px solid var(--line2);box-shadow:-12px 0 40px #0006;display:grid;align-content:start;gap:14px}
+.mvTranscript small{font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.mvTranscript p{margin:4px 0 0;line-height:1.65}
+.mvTranscript p button{display:inline;padding:0 2px;font-size:13.5px;color:var(--text);text-align:left;white-space:normal;border-radius:4px}
+.mvTranscript p button.now{color:var(--fg);background:var(--soft)}
+.mvPopover{position:absolute;z-index:7;right:12px;bottom:12px;width:min(400px,94%);max-height:calc(100% - 24px);overflow:auto;padding:14px 16px 18px;border-radius:13px;background:var(--float);border:1px solid var(--line2);box-shadow:0 20px 50px #0009}
+.mvPopover .close{position:absolute;top:8px;right:8px}
+.mvPopover.studio{right:24px;top:70px;bottom:auto}
+.mvAudio{display:grid;gap:10px}
+.mvAudio h4{font-size:13px;margin-top:4px}
+.mvMixRow{display:grid;grid-template-columns:130px 1fr 42px;align-items:center;gap:8px;font-size:12.5px}
+.mvMixRow select{grid-column:2 / span 2;font-size:12px;padding:5px}
+.mvMixPct{font:11px var(--mono);color:var(--dim);text-align:right}
+.mvAudioField{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--text)}
+.mvAudioField>span{flex:1 0 130px}
+.mvAudioField select,.mvAudioField input[type=number]{font-size:12px;padding:5px 6px;min-width:0;max-width:220px}
+.mvAudioField input[type=range]{flex:1 1 120px}
+.mvAudioField small{font:11px var(--mono)}
+.mvAudioServer{display:grid;gap:6px}
+.mvAudioServer input{font-size:12px}
+.mvInstall{display:grid;gap:6px}
+.mvInstall button{justify-content:flex-start;font-size:12px;gap:6px}
+.mvProgress{position:relative;height:28px;border-radius:8px;background:var(--rail);border:1px solid var(--line);overflow:hidden;display:flex;align-items:center}
+.mvProgress i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 30%,transparent);transition:width .2s}
+.mvProgress span{position:relative;padding:0 10px;font-size:12px}
+.mvDrawer{position:absolute;z-index:8;left:0;top:52px;bottom:0;display:flex;box-shadow:12px 0 40px #0007}
+.mvDrawer .mv3dLibrary{width:300px}
+
+/* Video studio */
+.mvStudio{position:absolute;z-index:20;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.mvStudioHead{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--panel);color:var(--accent)}
+.mvStudioHead h2{font-size:15px;color:var(--fg)}
+.mvStudioBody{flex:1;min-height:0;display:flex;position:relative}
+.mvStudioSettings{width:330px;flex:none;overflow:auto;padding:16px 18px 24px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:12px}
+.mvSeg{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--rail)}
+.mvSeg button{font-size:12px;padding:4px 10px;border-radius:6px;color:var(--dim)}
+.mvSeg button.active{background:var(--soft);color:var(--accent)}
+.mvStudioVoice{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--rail)}
+.mvStudioVoice>small{text-transform:uppercase;letter-spacing:.05em;font-size:10.5px}
+.mvStudioVoice p{margin:0;font-size:12.5px;line-height:1.5}
+.mvStudioExport{display:grid;gap:8px;margin-top:auto}
+.mvStudioExport .error,.mvStudioMain .error{color:#ff8fa3;font-size:12.5px;margin:0}
+.mvStudioMain{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 18px;gap:10px;overflow:auto}
+.mvStudioPreview{flex:none;display:flex;justify-content:center;min-height:200px}
+.mvStudioFrame{position:relative;height:min(52vh,560px);max-width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#0d1015;display:flex}
+.mvStudioFrame .mv3dViewport{flex:1}
+.mvStudioFrame>canvas{width:100%;height:100%;object-fit:contain}
+.mvStudioOverlay{position:absolute;inset:0;pointer-events:none;z-index:2}
+.mvStudioResult{display:grid;gap:10px;justify-items:center}
+.mvStudioResult video{height:min(52vh,560px);max-width:100%;border-radius:10px;background:#000}
+.mvTimelineEditor{display:grid;gap:8px}
+.mvTimelineEditor>.row{gap:10px;align-items:baseline}
+.mvTimelineEditor>.row small{font-size:11.5px}
+.mvTimelineEditor ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mvTimelineEditor li{border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:var(--panel)}
+.mvTimelineEditor li.active{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.mvTimelineEditor li.skipped{opacity:.55}
+.mvTimelineEditor li>.row{gap:8px}
+.mvTimelineEditor li small{font:11px var(--mono)}
+.mvSceneTitle{font-size:13px;color:var(--fg)}
+.mvSceneEdit{display:grid;gap:8px;padding:8px 0 4px}
+.mvSceneEdit label{display:grid;gap:4px;font-size:12px;color:var(--dim)}
+.mvSceneEdit textarea{font-size:13px;line-height:1.5;resize:vertical}
+
+@media (max-width:1100px){.mvLearnSide{width:300px}.mvStudioSettings{width:280px}}
+@media (max-width:900px){.mvLearnBody{flex-direction:column}.mvLearnStage{min-height:56vh}.mvLearnSide{width:auto;border-left:0;border-top:1px solid var(--line)}.mvLessonBar{flex-wrap:wrap}.mvStudioBody{flex-direction:column;overflow:auto}.mvStudioSettings{width:auto}}
+.mvFormula .katex,.mvPresentFormula .katex,.mv3dFormula .katex{white-space:nowrap}
+/* The toolbar wraps onto a second row instead of hiding controls under the side panel. */
+.mv3dBar{flex-wrap:wrap;height:auto;min-height:56px;padding:6px 10px;row-gap:4px}
+.mv3dBar .mvModes button{padding:4px 9px;font-size:12px}

@@ -8,3 +8,6 @@ artifacts/*.zip
 desktop/dist/
 .DS_Store
 *.log
+public/tts/
+artifacts/video/*.mp4
+artifacts/video/*.webm

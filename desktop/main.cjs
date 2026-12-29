@@ -23,11 +23,16 @@ function launch() {
 }
 app.whenReady().then(() => {
   const root = path.join(__dirname, 'dist')
-  protocol.handle('mathverse', (request) => {
+  protocol.handle('mathverse', async (request) => {
     const u = new URL(request.url)
     const name = path.resolve(root, '.' + decodeURIComponent(u.pathname))
     if (u.host !== 'local' || !name.startsWith(root + path.sep)) return new Response(null, { status: 404 })
-    return net.fetch(pathToFileURL(name).href)
+    const res = await net.fetch(pathToFileURL(name).href)
+    // Cross-origin isolation gives the speech worker WebAssembly threads (a much faster natural voice).
+    const headers = new Headers(res.headers)
+    headers.set('Cross-Origin-Opener-Policy', 'same-origin')
+    headers.set('Cross-Origin-Embedder-Policy', 'credentialless')
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers })
   })
   session.defaultSession.setPermissionRequestHandler((_, __, deny) => deny(false))
   session.defaultSession.webRequest.onBeforeRequest(({ url }, done) => {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { z } from 'zod'
 import {
   Play,
@@ -32,6 +32,7 @@ import {
   Shapes,
   Camera,
   Download,
+  Clapperboard,
 } from 'lucide-react'
 import type { StudioProps } from '../ui/types'
 import { Icon, Num, Resize, Slider, TeX } from '../ui/common'
@@ -40,16 +41,29 @@ import { clamp } from '../engine/plot'
 import { advance, speeds, stageIndex, type Playback } from '../animations/timeline'
 import { concepts, byId, featured } from '../concepts/registry'
 import { paths, position } from '../concepts/paths'
-import { categories, defaults, fmt, sanitize, type Concept, type Kind, type Values } from '../concepts/types'
+import { categories, defaults, fmt, sanitize, type Concept, type Values } from '../concepts/types'
+import { narration } from '../narration/service'
+import { loadVoiceSettings } from '../narration/settings'
+import type { SpeakHandle } from '../narration/types'
 import type { View } from '../visualization/host'
 import { Viewport, type CameraRequest } from './Viewport'
 import { Chart } from './Chart'
 import { interpret, interpretWithModel, type Interpretation } from './intent'
 import { unreachableHint } from '../engine/tutor'
+import { KeyValues, DetailTables } from './Values'
+import { primaryLabels } from '../lessons/present'
+import { LearnView, ModeSwitch, type ExplorerMode } from './learn/LearnView'
+const VideoStudio = lazy(() => import('./studio/VideoStudio'))
 import './explorer.css'
+import './learn/learn.css'
 
 const STEP = 1 / 30
-const kindName: Record<Kind, string> = { exact: 'Exact', numerical: 'Numerical', simulation: 'Simulation', measured: 'Measured', model: 'Input' }
+const modes: ExplorerMode[] = ['learn', 'explore', 'present']
+function initialMode(): ExplorerMode {
+  const q = new URLSearchParams(location.hash.replace(/^#/, '')).get('mode')
+  const m = q ?? localStorage.getItem('mv3d-mode')
+  return modes.includes(m as ExplorerMode) ? (m as ExplorerMode) : 'learn'
+}
 const presetSchema = z.array(z.object({ name: z.string().max(80), id: z.string().max(60), values: z.record(z.string(), z.number()), t: z.number().min(0).max(600) })).max(40)
 type Preset = z.infer<typeof presetSchema>[number]
 function readJSON<T>(raw: unknown, schema: z.ZodType<T>, fallback: T): T {
@@ -125,12 +139,22 @@ export default function Explorer({ p, patch, notify }: StudioProps) {
   const frame = useMemo(() => model.at(play.t), [model, play.t])
   const stageAt = stageIndex(model.stages, play.t)
   const stage = model.stages[stageAt]
+  const [mode, setModeState] = useState<ExplorerMode>(initialMode)
+  const [drawer, showDrawer] = useState(false)
+  const [studio, showStudio] = useState(false)
+  const [precise, setPrecise] = useState(false)
+  const setMode = (m: ExplorerMode) => {
+    setModeState(m)
+    localStorage.setItem('mv3d-mode', m)
+    showDrawer(false)
+    if (m !== 'explore') setPlay((s) => ({ ...s, playing: false }))
+  }
 
   const [library, showLibrary] = useState(true)
   const [panel, showPanel] = useState(true)
   const [width, setWidth] = useState(372)
   const [level, setLevel] = useState<'simple' | 'math' | 'advanced'>('simple')
-  const [open, setOpen] = useState({ equation: true, explanation: true, controls: true })
+  const [open, setOpen] = useState({ equation: true, explanation: true, controls: true, detail: false })
   const [opts, setOpts] = useState({ labels: true, annotations: true, helpers: true, equation: true, quality: (localStorage.getItem('mv3d-quality') as 'high' | 'low') || 'high', autoCamera: true, narrate: false })
   const [camera, setCamera] = useState<CameraRequest>(() => ({ view: concept.views.default, animate: false, id: 0 }))
   const root = useRef<HTMLDivElement>(null)
@@ -149,38 +173,45 @@ export default function Explorer({ p, patch, notify }: StudioProps) {
     setConcept(c)
     setValues(v)
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    setPlay((s) => ({ ...s, t, playing: !reduced && t === 0 }))
+    setPlay((s) => ({ ...s, t, playing: !reduced && t === 0 && mode === 'explore' }))
     setCamera((x) => ({ view: c.views.default, animate: false, id: x.id + 1 }))
     save(c, v, t)
     history.replaceState(null, '', writeLink(c, v))
+    showDrawer(false)
   }
+  // Latest values for setters called several times per frame (dragging), without side effects inside a state updater.
+  const valuesRef = useRef(values)
+  valuesRef.current = values
   const setParam = useCallback(
     (key: string, value: number) => {
-      setValues((old) => {
-        const next = sanitize(concept, { ...old, [key]: value })
-        save(concept, next)
-        // Keep the shareable link in step, so a reload restores the edited experiment.
-        history.replaceState(null, '', writeLink(concept, next))
-        return next
-      })
+      const next = sanitize(concept, { ...valuesRef.current, [key]: value })
+      valuesRef.current = next
+      setValues(next)
+      save(concept, next)
+      // Keep the shareable link in step, so a reload restores the edited experiment.
+      history.replaceState(null, '', writeLink(concept, next))
     },
     [concept, save],
   )
 
   // Camera follows stages while playing, until the user takes control.
   const prevStage = useRef(stageAt)
+  const speaking = useRef<SpeakHandle | null>(null)
+  // Stage narration in Interactive mode: spoken words (never symbols) with the chosen voice settings.
+  const say = (text: string) => {
+    speaking.current?.cancel()
+    speaking.current = narration().speakLive(text, loadVoiceSettings())
+  }
   useEffect(() => {
     if (prevStage.current === stageAt) return
     prevStage.current = stageAt
     if (opts.autoCamera && play.playing && stage?.view && concept.views[stage.view]) setCamera((x) => ({ view: concept.views[stage.view!], animate: true, id: x.id + 1 }))
-    if (opts.narrate && play.playing && 'speechSynthesis' in window) {
-      speechSynthesis.cancel()
-      const u = new SpeechSynthesisUtterance(`${stage.label}. ${stage[level]}`)
-      u.rate = 1.02
-      speechSynthesis.speak(u)
-    }
+    if (opts.narrate && play.playing) say(`${stage.label}. ${stage[level]}`)
   }, [stageAt])
-  useEffect(() => () => void (('speechSynthesis' in window) && speechSynthesis.cancel()), [])
+  useEffect(() => () => speaking.current?.cancel(), [])
+  useEffect(() => {
+    if (mode !== 'explore') speaking.current?.cancel()
+  }, [mode])
   useEffect(() => localStorage.setItem('mv3d-quality', opts.quality), [opts.quality])
 
   const seek = (t: number) => setPlay((s) => ({ ...s, t: clamp(t, 0, model.duration) }))
@@ -194,7 +225,7 @@ export default function Explorer({ p, patch, notify }: StudioProps) {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement
-      if (target.closest('input,textarea,select,[contenteditable]') || e.metaKey || e.ctrlKey) return
+      if (target.closest('input,textarea,select,[contenteditable]') || e.metaKey || e.ctrlKey || mode !== 'explore' || studio) return
       if (e.key === ' ') {
         e.preventDefault()
         toggle()
@@ -215,28 +246,67 @@ export default function Explorer({ p, patch, notify }: StudioProps) {
   }
   useEffect(() => {
     if (last.t !== undefined) setPlay((s) => ({ ...s, t: Math.min(last.t!, model.duration) }))
-    else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setPlay((s) => ({ ...s, playing: true }))
+    else if (!matchMedia('(prefers-reduced-motion: reduce)').matches && mode === 'explore') setPlay((s) => ({ ...s, playing: true }))
   }, [])
+
+  const libraryProps = {
+    current: concept,
+    presets,
+    open: openConcept,
+    startPath: (id: string) => {
+      const x = paths().find((y) => y.id === id)
+      if (!x) return
+      setPathId(id)
+      openConcept(x.concepts[0])
+    },
+    removePreset: (i: number) => patch({ settings: { ...p.settings, explorerPresets: JSON.stringify(presets.filter((_, k) => k !== i)) } }),
+    values,
+    notify,
+  }
+  const studioView = studio && (
+    <Suspense
+      fallback={
+        <div className="mvStudio" aria-busy="true">
+          <div className="mv3dFallback">
+            <b>Opening the video studio…</b>
+          </div>
+        </div>
+      }
+    >
+      <VideoStudio concept={concept} values={values} close={() => showStudio(false)} notify={notify} quality={opts.quality} />
+    </Suspense>
+  )
+
+  if (mode !== 'explore')
+    return (
+      <div className="mv3d" ref={root}>
+        <LearnView
+          key={concept.id + JSON.stringify(values)}
+          concept={concept}
+          values={values}
+          mode={mode}
+          setMode={setMode}
+          openLibrary={() => showDrawer(!drawer)}
+          openStudio={() => showStudio(true)}
+          suspended={studio}
+          next={at?.next}
+          openConcept={(c) => openConcept(c)}
+          notify={notify}
+          quality={opts.quality}
+        />
+        {drawer && (
+          <div className="mvDrawer">
+            <Library {...libraryProps} close={() => showDrawer(false)} />
+          </div>
+        )}
+        {studioView}
+      </div>
+    )
 
   return (
     <div className="mv3d" ref={root}>
-      {library && (
-        <Library
-          current={concept}
-          presets={presets}
-          open={openConcept}
-          startPath={(id) => {
-            const p = paths().find((x) => x.id === id)
-            if (!p) return
-            setPathId(id)
-            openConcept(p.concepts[0])
-          }}
-          removePreset={(i) => patch({ settings: { ...p.settings, explorerPresets: JSON.stringify(presets.filter((_, k) => k !== i)) } })}
-          values={values}
-          close={() => showLibrary(false)}
-          notify={notify}
-        />
-      )}
+      {studioView}
+      {library && <Library {...libraryProps} close={() => showLibrary(false)} />}
       <section className="mv3dCenter">
         <div className="mv3dBar">
           <Icon icon={library ? PanelLeftClose : PanelLeftOpen} label={library ? 'Hide concept library' : 'Show concept library'} onClick={() => showLibrary(!library)} />
@@ -257,6 +327,9 @@ export default function Explorer({ p, patch, notify }: StudioProps) {
             </div>
           )}
           <div className="spacer" />
+          <ModeSwitch mode={mode} set={setMode} />
+          <Icon icon={Clapperboard} label="Create explanation video" onClick={() => showStudio(true)} />
+          <i />
           <select
             aria-label="Camera view"
             value=""
@@ -385,32 +458,24 @@ export default function Explorer({ p, patch, notify }: StudioProps) {
         <aside className="mv3dPanel" style={{ width }}>
           <Resize change={(n) => setWidth((w) => clamp(w - n, 300, 560))} />
           <div className="mv3dScroll">
-            <Section title="Equation" open={open.equation} toggle={() => setOpen((o) => ({ ...o, equation: !o.equation }))}>
+            <Section title="Concept and formula" open={open.equation} toggle={() => setOpen((o) => ({ ...o, equation: !o.equation }))}>
+              <p className="mv3dLead">{concept.lead ?? concept.summary}</p>
               <div className="mv3dFormula">
                 <TeX tex={stage?.tex ?? concept.formula} />
               </div>
+              <KeyValues frame={frame} labels={primaryLabels(concept.id, frame)} />
               {frame.tex && (
                 <div className="mv3dLive">
-                  <small>Now</small>
+                  <small>Current calculation</small>
                   <TeX tex={frame.tex} />
                 </div>
               )}
-              <table className="mv3dValues">
-                <tbody>
-                  {frame.values.map((r) => (
-                    <tr key={r.label} className={r.emphasis ? 'emphasis' : ''}>
-                      <td>{r.label}</td>
-                      <td>
-                        {typeof r.value === 'number' ? fmt(r.value, r.digits ?? 3) : r.value}
-                        {r.unit ? <small> {r.unit}</small> : null}
-                      </td>
-                      <td>
-                        <span className={'kind ' + r.kind}>{kindName[r.kind]}</span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            </Section>
+            <Section title="Detailed calculations" open={open.detail} toggle={() => setOpen((o) => ({ ...o, detail: !o.detail }))}>
+              <label className="check">
+                <input type="checkbox" checked={precise} onChange={() => setPrecise(!precise)} /> More decimal places
+              </label>
+              <DetailTables conceptId={concept.id} frame={frame} precise={precise} />
               {model.charts?.map((c) => <Chart key={c.title} chart={c} at={c.x ? c.x(play.t) : play.t} />)}
             </Section>
             <Section title="Explanation" open={open.explanation} toggle={() => setOpen((o) => ({ ...o, explanation: !o.explanation }))}>
@@ -433,8 +498,8 @@ export default function Explorer({ p, patch, notify }: StudioProps) {
                   active={opts.narrate}
                   onClick={() => {
                     if (!('speechSynthesis' in window)) return notify('Speech synthesis is unavailable here.')
-                    if (opts.narrate) speechSynthesis.cancel()
-                    else speechSynthesis.speak(new SpeechSynthesisUtterance(`${stage.label}. ${stage[level]}`))
+                    if (opts.narrate) speaking.current?.cancel()
+                    else say(`${stage.label}. ${stage[level]}`)
                     setOpts((o) => ({ ...o, narrate: !o.narrate }))
                   }}
                 />
@@ -455,8 +520,14 @@ export default function Explorer({ p, patch, notify }: StudioProps) {
                 ))}
               </ol>
               <details className="mv3dAbout">
-                <summary>Objective, expected results and related concepts</summary>
+                <summary>Objective, real-world use and related concepts</summary>
                 <p>{concept.objective}</p>
+                {concept.application && (
+                  <p>
+                    <b>Where it's used. </b>
+                    {concept.application}
+                  </p>
+                )}
                 <ul>
                   {concept.expected.map((e) => (
                     <li key={e}>{e}</li>

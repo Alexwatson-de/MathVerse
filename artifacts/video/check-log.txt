@@ -1,0 +1,206 @@
+  (page reloaded by Vite dependency optimisation – retrying)
+WebGL: ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)
+Formats: {"mp4":true,"webm":true,"audio":{"mp4":"aac","webm":"opus"}}
+Installing Piper voice en_US-kristin-medium …
+  voice download 16/64 MB
+  voice download 32/64 MB
+  voice download 48/64 MB
+  voice download 64/64 MB
+  voice load 0/0 MB
+  voice load 0/0 MB
+Voice ready in 2.7 s
+
+=== projectile-16x9-720p ===
+  narration 0/16  narration 1/16  narration 2/16  narration 3/16  narration 4/16  narration 5/16  narration 6/16  narration 7/16  narration 8/16  narration 9/16  narration 10/16  narration 11/16  narration 12/16  narration 13/16  narration 14/16  narration 15/16  narration 16/16
+  prepare 0/10        prepare 10/10        audio 1/1        video 11/3458        video 621/3458        video 1131/3458        video 1711/3458        video 2331/3458        video 2941/3458        video 3458/3458        finalize 1/1      
+{
+ "job": "projectile-16x9-720p",
+ "file": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/projectile-16x9-720p.mp4",
+ "bytes": 14606186,
+ "mime": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+ "videoCodec": "avc",
+ "audioCodec": "aac",
+ "timelineDuration": 115.272,
+ "fileDuration": 115.305354,
+ "frames": [
+  {
+   "scene": "components",
+   "t": 22.3,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/projectile-16x9-720p-scene2-components.png"
+  },
+  {
+   "scene": "rise",
+   "t": 39.35,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/projectile-16x9-720p-scene3-rise.png"
+  },
+  {
+   "scene": "landing",
+   "t": 81.37,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/projectile-16x9-720p-scene6-landing.png"
+  },
+  {
+   "scene": "result",
+   "t": 107.53,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/projectile-16x9-720p-scene8-result.png"
+  }
+ ],
+ "renderSeconds": 16,
+ "renderFps": 215.98,
+ "videoPhaseFps": 254.95,
+ "phases": {
+  "prepare": 0.26,
+  "audio": 1.36,
+  "video": 13.56,
+  "finalize": 0.07
+ },
+ "synthSeconds": 20.3,
+ "clips": 16,
+ "preview": "320x180",
+ "streams": [
+  "video:h264 1280x720 30/1 ",
+  "audio:aac  0/0 48000"
+ ],
+ "meanVolumeDb": -22.8,
+ "maxVolumeDb": -4.9,
+ "checks": {
+  "oneVideo": true,
+  "oneAudio": true,
+  "videoCodec": true,
+  "size": true,
+  "fps": true,
+  "audioCodec": true,
+  "sampleRate": true,
+  "duration": true,
+  "loud": true
+ },
+ "pass": true
+}
+
+=== derivative-9x16-720p-short ===
+  narration 0/18  narration 1/18  narration 2/18  narration 3/18  narration 4/18  narration 5/18  narration 6/18  narration 7/18  narration 8/18  narration 9/18  narration 10/18  narration 11/18  narration 12/18  narration 13/18  narration 14/18  narration 15/18  narration 16/18  narration 17/18  narration 18/18
+  prepare 0/9        prepare 9/9        audio 1/1        video 471/2699        video 1041/2699        video 1541/2699        video 2091/2699        video 2631/2699        video 2699/2699        finalize 1/1      
+{
+ "job": "derivative-9x16-720p-short",
+ "file": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/derivative-9x16-720p-short.mp4",
+ "bytes": 9002844,
+ "mime": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+ "videoCodec": "avc",
+ "audioCodec": "aac",
+ "timelineDuration": 89.956,
+ "fileDuration": 89.982667,
+ "frames": [
+  {
+   "scene": "point",
+   "t": 16.35,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/derivative-9x16-720p-short-scene2-point.png"
+  },
+  {
+   "scene": "secant",
+   "t": 27.89,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/derivative-9x16-720p-short-scene3-secant.png"
+  },
+  {
+   "scene": "tangent",
+   "t": 56.33,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/derivative-9x16-720p-short-scene5-tangent.png"
+  },
+  {
+   "scene": "result",
+   "t": 84.35,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/derivative-9x16-720p-short-scene7-result.png"
+  }
+ ],
+ "renderSeconds": 12.3,
+ "renderFps": 219.91,
+ "videoPhaseFps": 261.15,
+ "phases": {
+  "prepare": 0.1,
+  "audio": 1.72,
+  "video": 10.34,
+  "finalize": 0.06
+ },
+ "synthSeconds": 14.6,
+ "clips": 18,
+ "preview": "180x320",
+ "streams": [
+  "video:h264 720x1280 30/1 ",
+  "audio:aac  0/0 48000"
+ ],
+ "meanVolumeDb": -22.9,
+ "maxVolumeDb": -2.6,
+ "checks": {
+  "oneVideo": true,
+  "oneAudio": true,
+  "videoCodec": true,
+  "size": true,
+  "fps": true,
+  "audioCodec": true,
+  "sampleRate": true,
+  "duration": true,
+  "loud": true
+ },
+ "pass": true
+}
+
+=== pendulum-1x1-720p-3scenes ===
+  narration 0/8  narration 1/8  narration 2/8  narration 3/8  narration 4/8  narration 5/8  narration 6/8  narration 7/8  narration 8/8
+  prepare 0/5        prepare 5/5        audio 1/1        video 501/1259        video 1001/1259        video 1259/1259        finalize 1/1      
+{
+ "job": "pendulum-1x1-720p-3scenes",
+ "file": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/pendulum-1x1-720p-3scenes.webm",
+ "bytes": 4973183,
+ "mime": "video/webm; codecs=\"vp09.00.30.08, opus\"",
+ "videoCodec": "vp9",
+ "audioCodec": "opus",
+ "timelineDuration": 41.98,
+ "fileDuration": 42,
+ "frames": [
+  {
+   "scene": "intro",
+   "t": 5.22,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/pendulum-1x1-720p-3scenes-scene1-intro.png"
+  },
+  {
+   "scene": "equilibrium",
+   "t": 17.34,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/pendulum-1x1-720p-3scenes-scene2-equilibrium.png"
+  },
+  {
+   "scene": "result",
+   "t": 33.1,
+   "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/pendulum-1x1-720p-3scenes-scene3-result.png"
+  }
+ ],
+ "renderSeconds": 5.2,
+ "renderFps": 240.14,
+ "videoPhaseFps": 255.62,
+ "phases": {
+  "prepare": 0.08,
+  "audio": 0.14,
+  "video": 4.93,
+  "finalize": 0.04
+ },
+ "synthSeconds": 7.1,
+ "clips": 8,
+ "preview": "320x320",
+ "streams": [
+  "video:vp9 720x720 30/1 ",
+  "audio:opus  0/0 48000"
+ ],
+ "meanVolumeDb": -22.8,
+ "maxVolumeDb": -5,
+ "checks": {
+  "oneVideo": true,
+  "oneAudio": true,
+  "videoCodec": true,
+  "size": true,
+  "fps": true,
+  "audioCodec": true,
+  "sampleRate": true,
+  "duration": true,
+  "loud": true
+ },
+ "pass": true
+}
+
+3/3 files pass; 0 page errors

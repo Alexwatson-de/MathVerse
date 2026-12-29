@@ -1,0 +1,98 @@
+{
+  "when": "2026-12-29T11:45:16.423Z",
+  "env": {
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+    "formats": {
+      "mp4": true,
+      "webm": true,
+      "audio": {
+        "mp4": "aac",
+        "webm": "opus"
+      }
+    }
+  },
+  "results": [
+    {
+      "job": "derivative-9x16-720p-short",
+      "file": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/derivative-9x16-720p-short.mp4",
+      "bytes": 8470075,
+      "mime": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+      "videoCodec": "avc",
+      "audioCodec": "aac",
+      "timelineDuration": 85.6,
+      "fileDuration": 85.630688,
+      "frames": [
+        {
+          "scene": "point",
+          "t": 15.24,
+          "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/derivative-9x16-720p-short-scene2-point.png"
+        },
+        {
+          "scene": "secant",
+          "t": 26.19,
+          "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/derivative-9x16-720p-short-scene3-secant.png"
+        },
+        {
+          "scene": "tangent",
+          "t": 52.78,
+          "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/derivative-9x16-720p-short-scene5-tangent.png"
+        },
+        {
+          "scene": "result",
+          "t": 80.1,
+          "png": "/Users/softage/Designer Projects/starter/mathverse/artifacts/video/frames/derivative-9x16-720p-short-scene7-result.png"
+        }
+      ],
+      "renderSeconds": 16.3,
+      "renderFps": 157.16,
+      "videoPhaseFps": 201.73,
+      "phases": {
+        "prepare": 0.26,
+        "audio": 3.07,
+        "video": 12.73,
+        "finalize": 0.09
+      },
+      "synthSeconds": 124.5,
+      "clips": 18,
+      "preview": "180x320",
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "duration": "85.600000"
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "duration": "85.630687"
+        }
+      ],
+      "meanVolumeDb": -22.7,
+      "maxVolumeDb": -0.9,
+      "checks": {
+        "oneVideo": true,
+        "oneAudio": true,
+        "videoCodec": true,
+        "size": true,
+        "fps": true,
+        "audioCodec": true,
+        "sampleRate": true,
+        "duration": true,
+        "loud": true
+      },
+      "pass": true
+    }
+  ],
+  "errors": []
+}

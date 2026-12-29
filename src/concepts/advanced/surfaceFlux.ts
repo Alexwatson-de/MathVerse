@@ -3,6 +3,7 @@ import { clamp01, ease, phase, sequence, stageIndex } from '../../animations/tim
 import { palette } from '../../visualization/materials'
 import type { Concept, Readout, Values } from '../types'
 import { fmt, tn } from '../types'
+import { texFallbackText as readableTeX } from '../../video/texText'
 import { divergenceIntegral, exactFlux, fluxFields, makeSurfaces, quadratureFlux, riemann, type FluxField, type Surface, type Vec3 } from './lib/flux'
 import { arrowGeometry, arrowMatrix, diverging, hidden, toScene } from './lib/scene'
 
@@ -95,7 +96,7 @@ export function surfaceFluxModel(values: Values) {
       view: 'patch',
       simple: 'Zoom in on one patch. Multiply how strongly the flow goes straight through it (F·n̂) by its area: that is the amount of flow through this small piece.',
       math: `At this patch F·n̂ = ${fmt(fp.Fn, 4)} and ΔA ≈ ${fmt(fp.dA, 4)}, so ΔΦ ≈ ${fmt(fp.flux, 5)}.`,
-      advanced: `With the midpoint rule the patch contributes F(r(u_i, v_j))·(r_u × r_v) Δu Δv, sampled at the patch centre. Here dA = ${surf.dA.replace(/\\,/g, ' ').replace(/\\/g, '')}.`,
+      advanced: `With the midpoint rule the patch contributes F(r(u_i, v_j))·(r_u × r_v) Δu Δv, sampled at the patch centre. Here dA = ${readableTeX(surf.dA)}.`,
       tex: `\\Delta\\Phi \\approx \\textcolor{${palette.amber}}{\\mathbf F}\\cdot\\textcolor{${palette.white}}{\\hat{\\mathbf n}}\\;\\textcolor{${palette.teal}}{\\Delta A}`,
     },
     {

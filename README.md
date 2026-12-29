@@ -1,4 +1,4 @@
-# MathVerse · 0.2.0
+# MathVerse · 0.3.0
 
 A local-first mathematical studio. Watch a concept happen in 3D, pause it, change its parameters, and connect it to the equation behind it. Then take the mathematics further on the graphing canvas, in the calculus lab or in an animation. This is an **engineering preview**. See [verification and scope](TESTING.md).
 
@@ -9,6 +9,20 @@ A local-first mathematical studio. Watch a concept happen in 3D, pause it, chang
 ![3D Concept Explorer: the gradient on a paraboloid](artifacts/concepts/gradient.png)
 
 [All 41 concepts](artifacts/Concept-Library.png) · [pendulum](artifacts/concepts/pendulum.png) · [Mathematical Canvas](artifacts/Canvas.png) · [earlier workspaces](artifacts/Workspaces.png) · [example MP4](artifacts/Waves.mp4)
+
+## Narrated lessons and explanation videos (new in 0.3.0)
+
+Every concept now opens as a **lesson** with the same structure: what we are learning (one sentence), the main formula, a large 3D demonstration, step-by-step explanation, the result, and where it is used in the real world.
+
+- **Three modes** (top right): **Learn** is distraction-free: a large 3D view, one step at a time, the formula, at most four key values, the current calculation and the explanation, with a bottom bar for play/pause, previous/next step, restart, replay narration, speed, subtitles, transcript, sound and full screen. **Interactive** is the full laboratory with the library, parameters and every value. **Present** keeps only the picture, the formula, subtitles and minimal controls.
+- **Narration** comes only from verified lesson scripts. Every number the narrator says is read from the concept's own model, so changing a parameter changes the narration. Mathematics is spoken as words ("the derivative of x squared is 2 x", "9.81 meters per second squared"), never as LaTeX or symbols. Subtitles are synced sentence by sentence and highlighted in the step panel; the transcript is clickable and downloadable (.txt, .srt).
+- **Voices:** the narrator is **Heart**, a natural neural voice (Kokoro-82M, Apache-2.0) that runs on your computer. It downloads by itself on the first lesson (about 90 MB, from this site, with progress shown) and then works offline. **Female / Male** picks the best voice of each (Heart / Michael); ten Kokoro voices are listed, American and British. Without WebAssembly or network the most natural system voice speaks live (macOS novelty voices such as Albert are never used). You can also point MathVerse at your own OpenAI-compatible or Piper HTTP speech server. Choose voice, gender, rate, pitch, volume, accent, pause between sentences and explanation detail (Simple / Standard / Detailed), and preview the voice. No paid service or key is needed.
+- **Sound:** four original background tracks (calm, focus, night, bright) that dip under speech, and six subtle effects at meaningful moments (selecting a point, changing step, a rotation, an impact, accumulation, revealing the result). Narration, music and effects have separate switches and volumes.
+- **One clock:** lesson time comes from the audio clock, so pausing stops the narration at the same word, seeking picks the right sentence, and pictures, subtitles and sound cannot drift. With the natural voice, playback waits at a sentence that is still being synthesized; with the system voice, the lesson waits for the voice to finish a sentence.
+- **Camera work** is planned per step: smooth glides between views during the lead-in, then a still camera while the narrator speaks (gentle orbits for solids). Orbiting yourself pauses the lesson camera until the next step.
+- **Create video** (Learn header or Interactive toolbar): pick the concept, explanation level, length (full or short), voice, music and subtitles; choose 16:9, 9:16 or 1:1 at 720p or 1080p, MP4 or WebM. The preview shows exactly what will be exported. The **timeline editor** edits each scene's narration and subtitles, regenerates one scene's audio, changes animation time and camera, reorders or skips scenes. Export renders one file with the 3D picture, formula and value cards, burned-in subtitles, narration, music and effects (H.264 + AAC MP4 or VP9 + Opus WebM), plus the .srt and the resolved lesson script (.json).
+
+The five hand-written lessons are **projectile motion**, **the derivative**, **integration (Riemann sums)**, **matrix transformations in 3D** (scaling, rotation and shear with the matrix shown) and **the pendulum** (equilibrium, displacement, gravity's restoring force, speed, turning point, period). The other 36 concepts get lessons built from their own verified step texts. How lessons are written: [src/lessons](src/lessons/).
 
 ## 3D Concept Explorer (opens first)
 
@@ -24,10 +38,10 @@ A local-first mathematical studio. Watch a concept happen in 3D, pause it, chang
 | Waves and fields | transverse/longitudinal particles, standing waves and resonance, two-source interference, beats, Fourier series with epicycles, electric field lines and a moving test charge, magnetic field of a wire |
 | Probability, advanced | Galton board, dice and the law of large numbers, bivariate and 1D normal distributions, tesseract construction, rotation, projection and slices |
 
-1. MathVerse opens on a playing demonstration. **Space** plays or pauses, **← / →** step one frame (hold Shift for one second), and **, / .** change stage. The timeline also has stop, restart, replay stage, loop, 0.25×–2× speed and labelled stage blocks you can click.
+1. MathVerse opens on a lesson in **Learn** mode (press **Start lesson**; Space pauses, ← / → change step, R replays the narration, C toggles subtitles, M mutes the narrator). In **Interactive** mode, **Space** plays or pauses, **← / →** step one frame (hold Shift for one second), and **, / .** change stage. The timeline also has stop, restart, replay stage, loop, 0.25×–2× speed and labelled stage blocks you can click.
 2. **Drag** to orbit, right-drag or two-finger drag to pan, scroll to zoom. Use **Camera view** for preset angles; the reset button returns to the stage's view. While playing, the camera follows the stages until you move it yourself.
 3. **Pause anywhere and inspect.** Click an object for its values. Change a parameter in **Controls** while paused: scene, equation and readouts update at the same instant. Some points, such as P on the derivative curve, can be dragged directly in the scene.
-4. The **Equation** panel highlights the formula for the current stage, shows it with today's numbers substituted, and tags every readout **Exact**, **Numerical**, **Simulation**, **Measured** or **Input**. Charts carry a playhead. **Explanation** switches between Simple, Mathematical and Advanced; click any step to jump to it. Optional narration uses the system voice.
+4. The **Concept and formula** panel shows what you are learning, the formula for the current stage, a few key values and the current calculation with today's numbers substituted. **Detailed calculations** (collapsed) holds every readout grouped (for example Motion / Velocity / Acceleration), with charts and a "more decimal places" switch. Values carry **Exact**, **Numerical**, **Simulation**, **Measured** or **Input** tags; approximate values are marked ≈. **Explanation** switches between Simple, Mathematical and Advanced; click any step to jump to it.
 5. **Describe what you want to see**, for example "Show how a pendulum behaves when its length is doubled" or "Create a 3D explanation of the cross product". A local rule matcher selects a verified template and lists the parameters it will set before you build the scene. A configured local Ollama model can also suggest a template, but its reply is checked against the catalogue and clamped to safe ranges; it never runs code or supplies mathematics. Unknown requests get a "no verified template" message instead of an unrelated scene.
 6. **Guided paths** chain demonstrations (e.g. limits → derivatives → … → solids). **Save to My library** stores the current parameters and time as a personal experiment. The address bar carries a shareable link (`#concept=pendulum&L=3&t=4.5`).
 7. Hide the library or panels, drag the panel edge, maximize the viewport or go full screen. **Low** quality halves pixel density and turns off shadows for slower machines. Save a PNG of the current frame from the toolbar.
@@ -75,6 +89,7 @@ Use Node 24 and npm. From this folder:
 npm ci
 npm run dev                 # http://127.0.0.1:5273
 npm test                    # Vitest reference cases
+npm run tts                 # fetch the self-hosted speech runtime and voices into public/tts/ (also runs before build)
 npm run build               # TypeScript + production assets in dist/
 npm run preview             # http://127.0.0.1:5274
 ```
@@ -88,6 +103,12 @@ node browser/visual.mjs
 node browser/codecs.mjs                 # requires ffprobe for decoding checks
 node browser/concept-sheet.mjs          # renders all 41 concepts → artifacts/concepts/, Concept-Library.png
 node browser/concept-shot.mjs pendulum 3,9 L=2.5   # one concept at chosen times (uses the dev server)
+node browser/learn-shot.mjs projectile 6           # Learn / Present / Interactive / video studio screenshots
+node browser/voice-check.mjs derivative            # first visit: natural voice downloads, narrates, voice settings
+node browser/kokoro-check.mjs af_heart,am_michael   # natural-voice speed; writes artifacts/voice-samples/*.wav
+node browser/narration-check.mjs                   # the smaller Piper fallback voice
+node browser/audio-check.mjs                       # music, effects, ducking and live clock checks
+node browser/video-check.mjs                       # renders three lesson videos and checks them with ffprobe
 ```
 
 `npm run desktop` builds and launches Electron. `npm run package:mac` builds and ad-hoc signs the arm64 application on a Mac with Command Line Tools. `sh scripts/verify-mac.sh` checks the archive and exercises the packaged application in a disposable profile. `node scripts/art.mjs` regenerates the icon and composes the screenshot contact sheet on macOS. Dependencies and Playwright browsers may require network access during installation, not during ordinary desktop use.
@@ -100,6 +121,13 @@ node browser/concept-shot.mjs pendulum 3,9 L=2.5   # one concept at chosen times
 - `src/visualization/`: `host.ts` owns one WebGL renderer, camera tweening, orbit controls, ACES tone mapping, environment and shadow lighting, label layer, picking, dragging and on-demand rendering; `kit.ts` is the disposable scene toolkit (rods, arrows, tubes, grid-shaded surfaces, instancing, labels, axes); `materials.ts` holds metal, plastic, matte, glass and glow materials and the surface-grid shader.
 - `src/concepts/<subject>/`: one module per demonstration. `model(values)` is pure mathematics that returns stages, charts and `at(t)` frames; `scene(kit, values)` builds geometry once and positions it from each frame. Expensive work (RK4 integration, field-line tracing, event-driven collisions, seeded experiments) is precomputed once per parameter change. `src/simulations/` holds the shared physics. `registry.ts` discovers subject folders automatically; `paths.ts` defines guided sequences.
 - `src/explorer/`: the workspace (library, timeline, panels, presets, deep links), the `Viewport` lifecycle (one host, one kit per build, full disposal), charts, and `intent.ts`, the rule-based and optional local-model scene configurator, which only selects catalogued templates and sanitizes their parameters.
+
+Lessons, narration, sound and video (one service per job):
+
+- `src/lessons/`: `schema.ts` (zod-validated lesson scripts: scene id, title, animation window, values, camera, narration at three levels, subtitle override, formula, key values, sound cues), `scripts/*.ts` (the five hand-written lessons; numbers come from `facts.ts` readers over the model), `registry.ts` (generic lessons from stage texts for every other concept), `compile.ts` (timing from measured clip lengths, `stateAt(t)` and `cameraAt(t)` as pure functions of lesson time, timeline edits), `controller.ts` (the single clock: audio-clock playback, waiting for synthesis, live-voice holds), `soundtrack.ts` (clips, cues, speech spans, .srt) and `present.ts` (key values, groups, precision).
+- `src/narration/`: `speech.ts` turns written mathematics and TeX into spoken English; `sentences.ts`, `dsp.ts` (resample, WSOLA time-stretch, pitch, trim, loudness), `cache.ts` (memory + IndexedDB), `settings.ts`, `service.ts`, and engines: `piper.ts` + `piper.worker.ts` (onnxruntime-web and the espeak-ng phonemizer, self-hosted under `public/tts/` by `scripts/fetch-tts.mjs` with pinned SHA-256), `system.ts` (SpeechSynthesis, live only) and `http.ts` (user-configured speech servers).
+- `src/audio/`: original procedural music (`music.ts`) and effects (`sfx.ts`), the offline mixer with ducking and a limiter (`mixer.ts`), the live Web Audio player whose clock drives the lesson (`player.ts`, `schedule.ts`), and stored levels (`settings.ts`).
+- `src/video/`: frame layout and safe areas for 16:9 / 9:16 / 1:1, KaTeX rasterization with a Unicode fallback, overlay drawing, and `render.ts`, which renders every frame with an off-screen host and muxes it with the mixed soundtrack through WebCodecs and mediabunny into one MP4 or WebM.
 
 Graphing and studios:
 
