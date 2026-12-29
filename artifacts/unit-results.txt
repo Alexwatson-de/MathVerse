@@ -1,0 +1,68 @@
+
+> mathverse@0.1.0 test
+> vitest run --maxWorkers=2 --no-color
+
+
+ RUN  v5.1.2 mathverse
+
+ ✓ tests/concepts/dynamics.test.ts (32 tests) 7721ms
+   ✓ dynamics registry (2)
+     ✓ exports the five concepts with durations of 20–60 s for defaults and random parameters 1935ms
+     ✓ scenes keep finite transforms for random parameters (every option combination class) 3086ms
+   ✓ collisions (7)
+     ✓ three-cart event sequencing conserves momentum at every event and never lets carts pass through each other 738ms
+ ✓ tests/concepts/multivariable.test.ts (59 tests) 3698ms
+   ✓ multivariable surfaces: exact partial derivatives (9)
+     ✓ declared ranges contain every sampled value of f on the drawn domain 304ms
+   ✓ contours (marching squares + regula falsi) (6)
+     ✓ scene floor contours lie on their levels (in scene coordinates) 634ms
+ ✓ tests/concepts/advanced.test.ts (37 tests) 2164ms
+   ✓ surface flux and the divergence theorem (7)
+     ✓ closed forms agree with high-order quadrature (hemisphere 2πR³, plane patch, paraboloid, cylinder…) 310ms
+     ✓ divergence theorem: surface flux + lid flux = ∭ div F dV for every closable surface and field 456ms
+ ✓ tests/concepts/geometry.test.ts (33 tests) 1730ms
+   ✓ conic sections (5)
+     ✓ sampled intersection points lie on both the cone and the plane 834ms
+ ✓ tests/concepts/waves.test.ts (22 tests) 1253ms
+ ✓ tests/concepts/contract.test.ts (575 tests) 24187ms
+   ✓ solid-of-revolution (14)
+     ✓ random parameters #2: scene updates, scrubs reproducibly and releases resources 342ms
+     ✓ random parameters #3: scene updates, scrubs reproducibly and releases resources 318ms
+   ✓ normal-distribution (14)
+     ✓ default parameters: scene updates, scrubs reproducibly and releases resources 341ms
+   ✓ surface-flux (14)
+     ✓ random parameters #1: scene updates, scrubs reproducibly and releases resources 360ms
+   ✓ gradient (14)
+     ✓ default parameters: scene updates, scrubs reproducibly and releases resources 338ms
+     ✓ random parameters #1: scene updates, scrubs reproducibly and releases resources 548ms
+     ✓ random parameters #3: scene updates, scrubs reproducibly and releases resources 329ms
+   ✓ fourier-series (14)
+     ✓ default parameters: scene updates, scrubs reproducibly and releases resources 361ms
+     ✓ random parameters #1: scene updates, scrubs reproducibly and releases resources 332ms
+     ✓ random parameters #2: scene updates, scrubs reproducibly and releases resources 334ms
+     ✓ random parameters #3: scene updates, scrubs reproducibly and releases resources 302ms
+ ✓ tests/concepts/calculus2.test.ts (24 tests) 999ms
+ ✓ tests/concepts/linear.test.ts (43 tests) 715ms
+ ✓ tests/analysis.test.ts (37 tests) 486ms
+ ✓ tests/parser.test.ts (111 tests) 278ms
+ ✓ tests/concepts/reference.test.ts (11 tests) 286ms
+ ✓ tests/library.test.ts (16 tests) 90ms
+ ✓ tests/studio.test.ts (7 tests) 127ms
+ ✓ tests/space.test.ts (8 tests) 55ms
+ ✓ tests/lg.test.ts (7 tests) 14ms
+ ✓ tests/motion.test.ts (4 tests) 18ms
+ ✓ tests/dyn.test.ts (5 tests) 20ms
+ ✓ tests/stats.test.ts (14 tests) 24ms
+stderr | tests/concepts/intent.test.ts
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+ ✓ tests/concepts/intent.test.ts (9 tests) 74ms
+
+ Test Files  19 passed (19)
+      Tests  1054 passed (1054)
+   Start at  13:57:43
+   Duration  36.18s (tests 69%, environment 15%, import 13%, transform 3%)
+
+    Isolate  19 workers spawned · ~810ms startup each (spawn + environment, per file)
+             at least ~6.89s faster with isolate: false — reuses workers across files instead of one per file
+

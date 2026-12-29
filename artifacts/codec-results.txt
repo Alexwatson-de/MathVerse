@@ -1,0 +1,6 @@
+gif stream,gif,800,500,0.500000,6
+
+webm stream,vp9,1280,800,N/A,6
+
+mp4 stream,h264,1280,800,0.500000,6
+

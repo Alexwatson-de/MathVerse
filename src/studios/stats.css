@@ -1,0 +1,109 @@
+.statsLab {
+  max-width: 1480px;
+  margin: auto;
+  padding: clamp(10px, 2vw, 28px);
+  container-type: inline-size;
+}
+.statsLab .row {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.statsLayout,
+.statsResults,
+.statsPlots {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.statsLayout {
+  margin-top: 16px;
+  grid-template-columns: 292px minmax(0, 1fr);
+  align-items: start;
+}
+.statsPlots {
+  grid-template-columns: repeat(auto-fit, minmax(min(325px, 100%), 1fr));
+}
+.statsLab section {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+.statsLayout button {
+  font-size: 12px;
+  padding: 8px;
+}
+.statsLab textarea {
+  resize: vertical;
+  font: 13px/1.5 var(--mono);
+  margin: 5px 0;
+}
+.statsLab hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 18px 0;
+}
+.statsMetrics {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px 10px;
+  margin-top: 16px;
+}
+.statsMetrics strong {
+  display: block;
+  font: 16px var(--mono);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.statsMetrics div:first-child strong,
+.statsLab .reading {
+  color: var(--accent);
+}
+.statsChart {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  margin: 16px auto 6px;
+  font: 11px var(--mono);
+  fill: var(--tick);
+}
+.statsChart rect:hover {
+  opacity: 1;
+}
+.statsTrack {
+  display: block;
+  height: 9px;
+  border-radius: 6px;
+  position: relative;
+  margin: 7px 0 18px;
+}
+.statsTrack b {
+  position: absolute;
+  height: 17px;
+  top: -4px;
+  border-left: 2px solid var(--purple);
+}
+@container (max-width:940px) {
+  .statsMetrics {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+}
+@container (max-width:680px) {
+  .statsLayout {
+    grid-template-columns: 100%;
+  }
+  .statsLab section {
+    padding: 12px;
+  }
+  .statsLab button {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+  .statsLab textarea {
+    height: 110px;
+  }
+  .statsLab > .row svg {
+    display: none;
+  }
+}

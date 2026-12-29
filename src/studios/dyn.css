@@ -1,0 +1,123 @@
+.dyn {
+  display: grid;
+  grid-template-columns: clamp(270px, 24vw, 326px) minmax(0, 1fr);
+  height: 100%;
+  min-height: 500px;
+}
+.dynPanel,
+.dynStrip {
+  background: var(--panel);
+  padding: 18px 21px;
+}
+.dynPanel {
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  color: var(--text);
+}
+.dynPanel h2 {
+  color: var(--fg);
+}
+.dynPanel section {
+  display: grid;
+  gap: 15px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.dynPanel section + section,
+.dynPanel p,
+.dynPanel .check {
+  margin: 0;
+}
+.dynPanel select {
+  width: 100%;
+}
+.dynPanel label:not(.check) {
+  display: grid;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  color: var(--dim);
+}
+.dynPanel input:not([type='range'], [type='checkbox']) {
+  width: 100%;
+  font: 14px var(--mono);
+  height: 36px;
+}
+.dynPanel input:invalid {
+  outline: 1px solid #ff929b;
+}
+.dynPanel .row button {
+  flex: 1;
+}
+.dynPanel .slider {
+  margin-bottom: 4px;
+}
+.dynStage {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.dynRig {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  fill: none;
+  stroke: var(--tick);
+  stroke-width: 2;
+  background: radial-gradient(var(--grid) 1px, transparent 1px) center / 22px 22px;
+}
+.dynRig text {
+  fill: var(--text);
+  stroke: none;
+  font: 18px var(--mono);
+}
+.dynInk {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.dynStrip {
+  border-block: 1px solid var(--line);
+  font: 13px var(--mono);
+  color: var(--text);
+  padding-block: 14px;
+}
+.dynStrip.row,
+.dynStrip .row {
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.dynStrip span:last-child,
+.dynStrip b:last-child {
+  margin-left: auto;
+}
+.dynStrip .slider:first-child {
+  margin: 2px 0 15px;
+}
+.dyn b {
+  color: var(--accent);
+  font: 14px var(--mono);
+}
+@media (max-width: 760px) {
+  .dyn {
+    height: auto;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .dynStage {
+    height: max(475px, 68dvh);
+  }
+  .dynStrip {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .dynStrip.row,
+  .dynStrip .row {
+    gap: 9px;
+  }
+  .dynPanel {
+    border: none;
+  }
+}

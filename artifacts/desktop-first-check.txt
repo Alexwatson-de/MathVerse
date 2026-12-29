@@ -1,0 +1,20 @@
+Packaging app for platform darwin arm64 using electron v45.8.2
+WARNING: Could not find icon "scripts/MathVerse.icns" with extension ".icon", skipping this app icon format
+artifacts/MathVerse-darwin-arm64/MathVerse.app: replacing existing signature
+Created artifacts/MathVerse-darwin-arm64/MathVerse.app
+No errors detected in compressed data of artifacts/MathVerse-macOS-arm64.zip.
+0ea5217d295ffb61eddf8f3b9a4b030db32a211bacde8e37109a1e7032011d78  artifacts/MathVerse-macOS-arm64.zip
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForEvent: Timeout 18000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+    at mathverse/browser/desktop.mjs:32:7 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.13.0

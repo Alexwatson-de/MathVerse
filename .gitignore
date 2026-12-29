@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+artifacts/tmp*
+artifacts/MathVerse-darwin-arm64/
+artifacts/*.zip
+desktop/dist/
+.DS_Store
+*.log

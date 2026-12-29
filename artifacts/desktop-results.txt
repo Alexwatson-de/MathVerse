@@ -1,0 +1,4 @@
+No errors detected in compressed data of artifacts/MathVerse-macOS-arm64.zip.
+29d41456879839546a127d73b9f49e2c28a7487eb57b76c2f0685e8efcf33dc1  artifacts/MathVerse-macOS-arm64.zip
+6 frames exported
+Desktop 3D Concept Explorer (scene coverage 5.1%), canvas, numerical worker, edit, save/reload, symbolic worker, 3D and PNG sequence: passed mathverse://local/index.html

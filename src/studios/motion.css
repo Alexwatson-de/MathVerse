@@ -1,0 +1,177 @@
+.motion {
+  height: 100%;
+  min-height: 510px;
+  container-type: inline-size;
+}
+.motion,
+.motionDeck {
+  display: flex;
+  flex-direction: column;
+}
+.motionDeck {
+  max-height: 55%;
+  flex: none;
+  background: var(--panel);
+  box-shadow: 0 -10px 30px #0002;
+}
+.motionBar {
+  padding: 11px 16px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  background: var(--rail);
+  font-size: 12px;
+  color: var(--text);
+}
+.motion .motionPlay {
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  width: 35px;
+  height: 35px;
+}
+.motionTime {
+  color: var(--accent);
+  font: 14px var(--mono);
+  min-width: 78px;
+}
+.motion select {
+  font-size: 12px;
+  padding: 6px;
+  background: var(--float);
+}
+.motionExport {
+  color: var(--accent);
+  background: var(--soft);
+  height: 32px;
+}
+.motion progress {
+  width: 80px;
+  accent-color: var(--accent);
+}
+.motionRows {
+  overflow: auto;
+  min-height: 0;
+}
+.motionRow {
+  display: grid;
+  grid-template-columns: 242px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 24px 6px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.motionRow:hover {
+  background: var(--rail);
+}
+.motionRuler {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  padding-block: 10px 4px;
+}
+.motionRuler .slider {
+  margin: 10px 0;
+}
+.motionControls,
+.motion fieldset {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.motion fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.motionControls select {
+  flex: 1;
+}
+.motionName {
+  color: var(--ink);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  width: 42px;
+  font: 12px var(--mono);
+}
+.motionName[aria-pressed='false'] {
+  text-decoration: line-through;
+  color: var(--dim);
+}
+.motionRow:has([aria-pressed='false']) .motionLane {
+  opacity: 0.4;
+}
+.motionLane {
+  position: relative;
+  height: 36px;
+  cursor: crosshair;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/12.5% 100%,
+    var(--bg);
+}
+.motionLane svg {
+  width: 100%;
+  height: 100%;
+}
+.motionLane:after {
+  content: '';
+  position: absolute;
+  left: var(--head);
+  inset-block: -7px;
+  background: var(--accent);
+  width: 1px;
+  pointer-events: none;
+}
+.motionLane button {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 26px;
+  width: 20px;
+  color: inherit;
+  padding: 0;
+}
+.motionLane button:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--bg);
+  background: currentColor;
+  border-radius: 3px;
+  rotate: 45deg;
+}
+.motionLane button:is(:hover, [aria-current='true']):before {
+  outline: 1px solid;
+  scale: 1.2;
+  z-index: 1;
+}
+.motionDeck > small {
+  padding: 10px 16px;
+  color: var(--dim);
+}
+@container (max-width:570px) {
+  .motionRow {
+    grid-template-columns: 138px 1fr;
+    gap: 12px;
+    padding-inline: 8px 16px;
+  }
+  .motionControls {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .motionName {
+    width: 33px;
+    font-size: 10px;
+  }
+  .motionBar {
+    padding: 7px;
+    gap: 4px;
+  }
+  .motionRuler small,
+  .motionDeck > small {
+    font-size: 10px;
+  }
+  .motionRuler span:nth-child(even) {
+    display: none;
+  }
+}
