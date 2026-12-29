@@ -1,6 +1,10 @@
 import type {} from '../src/explorer/Viewport'
 import { test, expect, type Page } from '@playwright/test'
 
+// Headless browsers render WebGL in software; on a busy machine or over the network a
+// workflow can take well over 30 s. Assertions are unchanged; only the time budget grows.
+test.describe.configure({ timeout: 90_000 })
+
 const errors = new WeakMap<Page, string[]>()
 test.beforeEach(async ({ page }) => {
   const list: string[] = []

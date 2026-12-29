@@ -73,3 +73,10 @@ export async function askLocal(
   if (typeof answer !== 'string' || !answer.trim()) throw Error('No usable explanation was returned.')
   return answer.slice(0, 15000)
 }
+
+/** Why a local model may be unreachable from this page (shown instead of a generic error). */
+export function unreachableHint() {
+  if (location.protocol === 'https:')
+    return 'Local model unreachable from this secure website. Some browsers (Safari in particular) block a hosted page from calling http://localhost, and others ask for local-network permission first. Use the MathVerse desktop app or run it locally (npm run dev), start Ollama with OLLAMA_ORIGINS including this site, or keep using the built-in tools without AI.'
+  return 'Local model unavailable. Start Ollama and allow this app origin (OLLAMA_ORIGINS), or use the built-in tools without AI.'
+}

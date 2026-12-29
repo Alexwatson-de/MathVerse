@@ -45,6 +45,7 @@ import type { View } from '../visualization/host'
 import { Viewport, type CameraRequest } from './Viewport'
 import { Chart } from './Chart'
 import { interpret, interpretWithModel, type Interpretation } from './intent'
+import { unreachableHint } from '../engine/tutor'
 import './explorer.css'
 
 const STEP = 1 / 30
@@ -104,7 +105,8 @@ export function readLink(hash: string) {
   if (!c) return null
   const raw: Record<string, number> = {}
   for (const p of c.params) if (q.has(p.key)) raw[p.key] = Number(q.get(p.key))
-  const t = Number(q.get('t'))
+  // A link without t starts the demonstration from the beginning (and autoplays).
+  const t = q.has('t') ? Number(q.get('t')) : NaN
   return { id: c.id, values: sanitize(c, { ...defaults(c), ...raw }), t: Number.isFinite(t) && t >= 0 ? t : undefined }
 }
 export function writeLink(c: Concept, v: Values, t?: number) {
@@ -731,7 +733,7 @@ function Library({
                 const r = await interpretWithModel(localStorage.mvHost || 'http://localhost:11434', model, ask, c.signal)
                 setResult(r ?? 'none')
               } catch (e) {
-                notify(e instanceof TypeError ? 'Local model unavailable. The rule-based finder still works.' : (e as Error).message)
+                notify(e instanceof TypeError ? unreachableHint() + ' The rule-based finder above still works.' : (e as Error).message)
               } finally {
                 clearTimeout(timer)
                 setBusy(false)

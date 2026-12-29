@@ -3,7 +3,7 @@ import { Sparkles, ShieldCheck } from 'lucide-react'
 import type { StudioProps } from '../ui/types'
 import { Explanation, FormulaResult } from '../ui/Analysis'
 import { TeX } from '../ui/common'
-import { askLocal, contextFor } from '../engine/tutor'
+import { askLocal, contextFor, unreachableHint } from '../engine/tutor'
 import './lab.css'
 export default function Tutor({ plots, selected: q, p, select, go }: StudioProps) {
   const [level, L] = useState('School'),
@@ -39,7 +39,7 @@ export default function Tutor({ plots, selected: q, p, select, go }: StudioProps
         c.signal.aborted
           ? 'Request stopped.'
           : e instanceof TypeError
-            ? 'Local model unavailable. Start Ollama and allow this local app origin, or use the built-in tools without AI.'
+            ? unreachableHint()
             : (e as Error).message,
       )
     } finally {

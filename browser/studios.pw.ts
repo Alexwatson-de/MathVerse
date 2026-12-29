@@ -140,7 +140,10 @@ test('keyframe animation: scrub and export six rendered frames', async ({ page: 
   expect(Buffer.from(frames[0]).readUInt32BE(16)).toBe(1280)
   expect(Buffer.compare(frames[0], frames[2])).not.toBe(0)
 })
-test('local tutor · explicit send, unavailable response, fixture and no edits', async ({ page: p }) => {
+test('local tutor · explicit send, unavailable response, fixture and no edits', async ({ page: p, browserName, baseURL }) => {
+  // Safari/WebKit refuses calls from an https page to http://localhost before any request is made;
+  // the app explains this (see unreachableHint). Covered on http origins and in Chromium on https.
+  test.skip(browserName === 'webkit' && !!baseURL?.startsWith('https:'), 'WebKit blocks https → http://localhost')
   let calls = 0
   await p.route('http://localhost:11434/api/chat', async (route) => {
     calls++
@@ -156,7 +159,7 @@ test('local tutor · explicit send, unavailable response, fixture and no edits',
   await p.getByLabel('Installed model').fill('test-fixture')
   expect(calls).toBe(0)
   await go(p, 'Send to local model')
-  await expect(p.locator('.warning')).toContainText('unavailable')
+  await expect(p.locator('.warning')).toContainText(/unavailable|unreachable/)
   await go(p, 'Send to local model')
   await expect(p.locator('.content')).toContainText('Local fixture reply')
   await go(p, 'Mathematical Canvas')

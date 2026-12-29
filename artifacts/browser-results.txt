@@ -1,55 +1,96 @@
 
 Running 50 tests using 2 workers
 
-  ✓   1 [chromium] › browser/canvas.pw.ts:12:1 › linked sliders, undo, redo, save and reload (1.2s)
-  ✓   3 [chromium] › browser/canvas.pw.ts:27:1 › edit and analyze a polynomial; discard invalid inputs (1.5s)
-  ✓   4 [chromium] › browser/canvas.pw.ts:42:1 › project roundtrip and graph exports (2.7s)
-  ✓   5 [chromium] › browser/canvas.pw.ts:74:1 › hiding graphs, split, resizing, settings and presentation (953ms)
-  ✓   6 [chromium] › browser/canvas.pw.ts:92:1 › discard stale estimates during edits and calculate intersections in a worker (702ms)
-  ✓   2 [chromium] › browser/explorer.pw.ts:43:1 › opens on a playing 3D demonstration with the full library (7.9s)
-  ✓   7 [chromium] › browser/studios.pw.ts:14:1 › calculus · tangent, area, removable singularity (1.1s)
-  ✓   9 [chromium] › browser/studios.pw.ts:31:1 › space · axes, live surfaces, solid sections and 4D (887ms)
-  ✓  10 [chromium] › browser/studios.pw.ts:46:1 › matrix playback, vectors and geometric construction (2.1s)
-  ✓  11 [chromium] › browser/studios.pw.ts:63:1 › data, binomial and Monte Carlo experiment (717ms)
-  ✓   8 [chromium] › browser/explorer.pw.ts:56:1 › timeline: pause, step, scrub, stages, speed, loop and restart stay synchronized (5.5s)
-  ✓  12 [chromium] › browser/studios.pw.ts:75:1 › ODE solver, time step, pendulum and waves (1.5s)
-  ✓  14 [chromium] › browser/studios.pw.ts:90:1 › surgery, difference and time machine (793ms)
-  ✓  15 [chromium] › browser/studios.pw.ts:103:1 › lessons, bookmark and notebook survive workspace navigation (2.2s)
-  ✓  16 [chromium] › browser/studios.pw.ts:119:1 › harmonics, audio playback and bounded PCM WAV download (1.4s)
-  ✓  17 [chromium] › browser/studios.pw.ts:130:1 › keyframe animation: scrub and export six rendered frames (1.0s)
-  ✓  18 [chromium] › browser/studios.pw.ts:143:1 › local tutor · explicit send, unavailable response, fixture and no edits (873ms)
-  ✓  19 [chromium] › browser/studios.pw.ts:165:1 › guided command input routes a volume problem and snapshots the solid (1.0s)
-  ✓  13 [chromium] › browser/explorer.pw.ts:91:1 › changing parameters while paused updates scene, equation and values, and persists (7.8s)
-  ✓  20 [chromium] › browser/studios.pw.ts:177:1 › GIF export is an actual animated image (829ms)
-  ✓  22 [webkit] › browser/canvas.pw.ts:12:1 › linked sliders, undo, redo, save and reload (2.2s)
-  ✓  21 [chromium] › browser/explorer.pw.ts:108:1 › drag a point in the 3D scene to move along the curve (6.0s)
-  ✓  23 [webkit] › browser/canvas.pw.ts:27:1 › edit and analyze a polynomial; discard invalid inputs (1.7s)
-  ✓  25 [webkit] › browser/canvas.pw.ts:42:1 › project roundtrip and graph exports (1.6s)
-  ✓  26 [webkit] › browser/canvas.pw.ts:74:1 › hiding graphs, split, resizing, settings and presentation (1.6s)
-  ✓  27 [webkit] › browser/canvas.pw.ts:92:1 › discard stale estimates during edits and calculate intersections in a worker (909ms)
-  ✓  28 [webkit] › browser/explorer.pw.ts:43:1 › opens on a playing 3D demonstration with the full library (2.2s)
-  ✓  29 [webkit] › browser/explorer.pw.ts:56:1 › timeline: pause, step, scrub, stages, speed, loop and restart stay synchronized (3.1s)
-  ✓  24 [chromium] › browser/explorer.pw.ts:126:1 › natural-language request builds a verified scene with validated parameters (11.0s)
-  ✓  30 [webkit] › browser/explorer.pw.ts:91:1 › changing parameters while paused updates scene, equation and values, and persists (1.9s)
-  ✓  32 [webkit] › browser/explorer.pw.ts:108:1 › drag a point in the 3D scene to move along the curve (1.6s)
-  ✓  33 [webkit] › browser/explorer.pw.ts:126:1 › natural-language request builds a verified scene with validated parameters (2.0s)
-  ✓  34 [webkit] › browser/explorer.pw.ts:140:1 › panels collapse, explanation levels switch, inspect objects, presets and guided paths (3.3s)
-  ✓  31 [chromium] › browser/explorer.pw.ts:140:1 › panels collapse, explanation levels switch, inspect objects, presets and guided paths (9.8s)
-  ✓  35 [webkit] › browser/explorer.pw.ts:184:1 › every concept builds, renders and releases its geometry (23.0s)
-  ✓  37 [webkit] › browser/explorer.pw.ts:217:1 › the existing graphing workspace still works alongside the explorer (3.4s)
-  ✓  38 [webkit] › browser/studios.pw.ts:14:1 › calculus · tangent, area, removable singularity (1.3s)
-  ✓  39 [webkit] › browser/studios.pw.ts:31:1 › space · axes, live surfaces, solid sections and 4D (1.1s)
-  ✓  40 [webkit] › browser/studios.pw.ts:46:1 › matrix playback, vectors and geometric construction (2.2s)
-  ✓  41 [webkit] › browser/studios.pw.ts:63:1 › data, binomial and Monte Carlo experiment (1.1s)
+  ✓   1 [chromium] › browser/canvas.pw.ts:12:1 › linked sliders, undo, redo, save and reload (4.0s)
+  ✓   3 [chromium] › browser/canvas.pw.ts:27:1 › edit and analyze a polynomial; discard invalid inputs (3.9s)
+  ✓   4 [chromium] › browser/canvas.pw.ts:42:1 › project roundtrip and graph exports (3.9s)
+  ✓   5 [chromium] › browser/canvas.pw.ts:74:1 › hiding graphs, split, resizing, settings and presentation (1.8s)
+  ✓   6 [chromium] › browser/canvas.pw.ts:92:1 › discard stale estimates during edits and calculate intersections in a worker (1.2s)
+  ✓   7 [chromium] › browser/studios.pw.ts:14:1 › calculus · tangent, area, removable singularity (1.5s)
+  ✓   8 [chromium] › browser/studios.pw.ts:31:1 › space · axes, live surfaces, solid sections and 4D (2.2s)
+  ✓   9 [chromium] › browser/studios.pw.ts:46:1 › matrix playback, vectors and geometric construction (2.5s)
+  ✓   2 [chromium] › browser/explorer.pw.ts:43:1 › opens on a playing 3D demonstration with the full library (21.5s)
+  ✓  10 [chromium] › browser/studios.pw.ts:63:1 › data, binomial and Monte Carlo experiment (1.5s)
+  ✓  12 [chromium] › browser/studios.pw.ts:75:1 › ODE solver, time step, pendulum and waves (1.8s)
+  ✓  13 [chromium] › browser/studios.pw.ts:90:1 › surgery, difference and time machine (1.5s)
+  ✓  14 [chromium] › browser/studios.pw.ts:103:1 › lessons, bookmark and notebook survive workspace navigation (2.5s)
+  ✓  15 [chromium] › browser/studios.pw.ts:119:1 › harmonics, audio playback and bounded PCM WAV download (2.8s)
+  ✓  16 [chromium] › browser/studios.pw.ts:130:1 › keyframe animation: scrub and export six rendered frames (2.2s)
+  ✓  17 [chromium] › browser/studios.pw.ts:143:1 › local tutor · explicit send, unavailable response, fixture and no edits (1.6s)
+  ✓  11 [chromium] › browser/explorer.pw.ts:56:1 › timeline: pause, step, scrub, stages, speed, loop and restart stay synchronized (15.0s)
+  ✓  18 [chromium] › browser/studios.pw.ts:168:1 › guided command input routes a volume problem and snapshots the solid (1.9s)
+  ✓  20 [chromium] › browser/studios.pw.ts:180:1 › GIF export is an actual animated image (1.7s)
+  ✓  21 [webkit] › browser/canvas.pw.ts:12:1 › linked sliders, undo, redo, save and reload (7.6s)
+  ✓  22 [webkit] › browser/canvas.pw.ts:27:1 › edit and analyze a polynomial; discard invalid inputs (5.6s)
+  ✓  19 [chromium] › browser/explorer.pw.ts:91:1 › changing parameters while paused updates scene, equation and values, and persists (26.6s)
+  ✓  23 [webkit] › browser/canvas.pw.ts:42:1 › project roundtrip and graph exports (4.9s)
+  ✓  25 [webkit] › browser/canvas.pw.ts:74:1 › hiding graphs, split, resizing, settings and presentation (4.1s)
+  ✓  26 [webkit] › browser/canvas.pw.ts:92:1 › discard stale estimates during edits and calculate intersections in a worker (2.2s)
+  ✓  27 [webkit] › browser/explorer.pw.ts:43:1 › opens on a playing 3D demonstration with the full library (3.2s)
+  ✓  28 [webkit] › browser/explorer.pw.ts:56:1 › timeline: pause, step, scrub, stages, speed, loop and restart stay synchronized (7.6s)
+  ✓  24 [chromium] › browser/explorer.pw.ts:108:1 › drag a point in the 3D scene to move along the curve (21.4s)
+  ✓  29 [webkit] › browser/explorer.pw.ts:91:1 › changing parameters while paused updates scene, equation and values, and persists (6.4s)
+  ✓  31 [webkit] › browser/explorer.pw.ts:108:1 › drag a point in the 3D scene to move along the curve (5.6s)
+  ✓  32 [webkit] › browser/explorer.pw.ts:126:1 › natural-language request builds a verified scene with validated parameters (6.3s)
+  ✓  33 [webkit] › browser/explorer.pw.ts:140:1 › panels collapse, explanation levels switch, inspect objects, presets and guided paths (8.0s)
+  ✘  30 [chromium] › browser/explorer.pw.ts:126:1 › natural-language request builds a verified scene with validated parameters (32.2s)
+  ✘  35 [chromium] › browser/explorer.pw.ts:140:1 › panels collapse, explanation levels switch, inspect objects, presets and guided paths (30.5s)
+  ✓  34 [webkit] › browser/explorer.pw.ts:184:1 › every concept builds, renders and releases its geometry (55.4s)
+  ✓  37 [webkit] › browser/explorer.pw.ts:217:1 › the existing graphing workspace still works alongside the explorer (6.4s)
+  ✓  38 [webkit] › browser/studios.pw.ts:14:1 › calculus · tangent, area, removable singularity (2.4s)
+  ✓  39 [webkit] › browser/studios.pw.ts:31:1 › space · axes, live surfaces, solid sections and 4D (2.8s)
+  ✓  40 [webkit] › browser/studios.pw.ts:46:1 › matrix playback, vectors and geometric construction (3.3s)
+  ✓  41 [webkit] › browser/studios.pw.ts:63:1 › data, binomial and Monte Carlo experiment (2.3s)
   ✓  42 [webkit] › browser/studios.pw.ts:75:1 › ODE solver, time step, pendulum and waves (2.7s)
-  ✓  43 [webkit] › browser/studios.pw.ts:90:1 › surgery, difference and time machine (1.1s)
-  ✓  44 [webkit] › browser/studios.pw.ts:103:1 › lessons, bookmark and notebook survive workspace navigation (2.6s)
-  ✓  45 [webkit] › browser/studios.pw.ts:119:1 › harmonics, audio playback and bounded PCM WAV download (1.2s)
-  ✓  46 [webkit] › browser/studios.pw.ts:130:1 › keyframe animation: scrub and export six rendered frames (1.4s)
-  ✓  47 [webkit] › browser/studios.pw.ts:143:1 › local tutor · explicit send, unavailable response, fixture and no edits (1.2s)
-  ✓  48 [webkit] › browser/studios.pw.ts:165:1 › guided command input routes a volume problem and snapshots the solid (1.8s)
-  ✓  49 [webkit] › browser/studios.pw.ts:177:1 › GIF export is an actual animated image (2.8s)
-  ✓  36 [chromium] › browser/explorer.pw.ts:184:1 › every concept builds, renders and releases its geometry (2.2m)
-  ✓  50 [chromium] › browser/explorer.pw.ts:217:1 › the existing graphing workspace still works alongside the explorer (5.7s)
+  ✓  43 [webkit] › browser/studios.pw.ts:90:1 › surgery, difference and time machine (2.5s)
+  ✓  44 [webkit] › browser/studios.pw.ts:103:1 › lessons, bookmark and notebook survive workspace navigation (3.6s)
+  ✓  45 [webkit] › browser/studios.pw.ts:119:1 › harmonics, audio playback and bounded PCM WAV download (2.5s)
+  ✓  46 [webkit] › browser/studios.pw.ts:130:1 › keyframe animation: scrub and export six rendered frames (2.9s)
+  ✓  47 [webkit] › browser/studios.pw.ts:143:1 › local tutor · explicit send, unavailable response, fixture and no edits (3.1s)
+  ✓  48 [webkit] › browser/studios.pw.ts:168:1 › guided command input routes a volume problem and snapshots the solid (2.9s)
+  ✓  49 [webkit] › browser/studios.pw.ts:180:1 › GIF export is an actual animated image (3.5s)
+  ✓  36 [chromium] › browser/explorer.pw.ts:184:1 › every concept builds, renders and releases its geometry (8.0m)
+  ✓  50 [chromium] › browser/explorer.pw.ts:217:1 › the existing graphing workspace still works alongside the explorer (19.0s)
 
-  50 passed (3.1m)
+
+  1) [chromium] › browser/explorer.pw.ts:126:1 › natural-language request builds a verified scene with validated parameters 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByPlaceholder(/pendulum/)
+
+
+      133 |   await p.waitForFunction(() => window.__mv3d?.concept === 'pendulum')
+      134 |   expect(+(await p.getByLabel('Length value').inputValue())).toBeGreaterThan(1.5)
+    > 135 |   await p.getByPlaceholder(/pendulum/).fill('teach me knitting')
+          |                                        ^
+      136 |   await p.getByRole('button', { name: 'Find', exact: true }).click()
+      137 |   await expect(p.locator('.mv3dAsk')).toContainText('No verified animation template')
+      138 | })
+        at mathverse/browser/explorer.pw.ts:135:40
+
+    Error Context: test-results/explorer.pw.ts-natural-lan-bd84f-e-with-validated-parameters-chromium/error-context.md
+
+  2) [chromium] › browser/explorer.pw.ts:140:1 › panels collapse, explanation levels switch, inspect objects, presets and guided paths 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Target page, context or browser has been closed
+
+      171 |   await p.getByRole('button', { name: /^Guided paths/ }).click()
+      172 |   await p.getByRole('button', { name: /^Calculus from motion to volume/ }).click()
+    > 173 |   await p.waitForFunction(() => window.__mv3d?.concept === 'limits')
+          |           ^
+      174 |   await expect(p.locator('.mv3dPath')).toContainText('Step 1 of 8')
+      175 |   await pause(p)
+      176 |   const end = await p.getByLabel('Scrub timeline').getAttribute('max')
+        at mathverse/browser/explorer.pw.ts:173:11
+
+    Error Context: test-results/explorer.pw.ts-panels-coll-55eab-ts-presets-and-guided-paths-chromium/error-context.md
+
+  2 failed
+    [chromium] › browser/explorer.pw.ts:126:1 › natural-language request builds a verified scene with validated parameters 
+    [chromium] › browser/explorer.pw.ts:140:1 › panels collapse, explanation levels switch, inspect objects, presets and guided paths 
+  48 passed (11.0m)

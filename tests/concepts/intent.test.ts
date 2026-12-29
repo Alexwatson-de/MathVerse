@@ -102,6 +102,9 @@ describe('deep links and guided paths', () => {
     expect(hostile.values.L).toBe(c.params.find((p) => p.key === 'L')!.max)
     expect(hostile.t).toBeUndefined()
     expect(readLink('#concept=nope')).toBeNull()
+    // No time in the link: start at the beginning and autoplay rather than pausing at t = 0.
+    expect(readLink('#concept=pendulum')!.t).toBeUndefined()
+    expect(readLink('#concept=pendulum&t=0')!.t).toBe(0)
   })
 
   it('every guided path step exists and positions are consistent', () => {
