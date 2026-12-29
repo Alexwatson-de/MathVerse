@@ -21,8 +21,12 @@ async function open(p: Page, hash = '') {
   await p.waitForFunction(() => !!window.__mv3d?.concept, null, { timeout: 30000 })
 }
 const pause = async (p: Page) => {
+  // Autoplay starts in an effect just after the first render. Let two frames pass so it
+  // cannot begin after this check, then pause and confirm the timeline is stopped.
+  await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
   const b = p.getByRole('button', { name: 'Pause', exact: true })
   if (await b.isVisible()) await b.click()
+  await expect(p.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
 }
 const readout = (p: Page, label: string) => p.locator('.mv3dValues tr').filter({ has: p.getByRole('cell', { name: label, exact: true }) })
 const time = async (p: Page) => +(await p.getByLabel('Timeline position').innerText()).split('/')[0]

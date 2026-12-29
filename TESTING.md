@@ -95,6 +95,8 @@ Browser workflows cover:
   - the full sequence of every stage view under real-time playback.
 - **Distribution:** the app is not notarized.
 - **Hosted site:** GitHub Pages serves the same static build (CI runs the reference tests before each deployment). Projects live in the browser storage of the `alexwatson-de.github.io` origin. Safari/WebKit blocks the optional local-model connection (https page → http://localhost); the app explains this and the deterministic tools are unaffected.
+  - All 38 deployed code files were compared byte for byte with a fresh local build and match.
+  - Full Chromium + WebKit run against the public URL ([output](artifacts/live-browser-results.txt)): 48 passed, 1 skipped (the WebKit tutor case above), 1 failed. The failure was a race in the test's pause helper, which could check for the Pause button before autoplay had started. After fixing the helper, the 14 Explorer workflows passed against the public URL in both browsers, and the WebKit timeline case passed 3 of 3 repeats.
 
 ---
 
