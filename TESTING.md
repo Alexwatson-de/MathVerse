@@ -2,7 +2,14 @@
 
 ## 0.3.0 · Narrated lessons and explanation videos (29 December 2026)
 
-Local Apple silicon development build. Not pushed or deployed: GitHub Pages and the v0.2.0 release still serve 0.2.0.
+**Deployed 29 December 2026** at the owner's request: [GitHub Pages](https://alexwatson-de.github.io/MathVerse/) and release [v0.3.0](https://github.com/Alexwatson-de/MathVerse/releases/tag/v0.3.0) (`MathVerse-macOS-arm64.zip`, 262 MB, SHA-256 `d94890dfbb09a0584c699825afa08b019eeae15a3a72ff937b85945e0381d298`; GitHub's own asset digest matches).
+
+- **First CI run failed safely:** nothing was deployed. The Linux build of the audio test engine needs `libpipewire`/`libasound`, which GitHub's runner lacks. The workflow now installs them, then runs all 1,419 tests, builds and deploys; it also caches the pinned speech models.
+- **Hosted checks after deploy (commit `8498e90`):**
+  - The live `index` bundle and all 40 compared script files are byte-identical to the local build.
+  - `coi-sw.js`, `tts/kokoro/*` (88 MB model) and the ORT runtime are served.
+  - First visit in Chromium on the live URL: the page becomes cross-origin isolated through the service worker; the voice downloads (about 16 s), Heart narrates (Kokoro confirmed), Male → Michael, no novelty voices are offered, and there are 0 page errors.
+  - The same check found that, right after switching to the system voice, the panel showed the previous voice's name for a moment ("Heart (system voice…)"). This is fixed in the next commit.
 
 ### Voice update (29 December 2026, after first listening)
 
@@ -74,7 +81,8 @@ Local Apple silicon development build. Not pushed or deployed: GitHub Pages and 
 - **Build size:** `npm run build` fetches about 153 MB of speech assets, and the macOS app grows to about 412 MB unpacked (252 MB zipped). CI needs network access to Hugging Face for the two voice models (pinned by SHA-256).
 - **Number checks:** they apply to the authored narration. Text typed into the video timeline editor is not checked, and the editor says so.
 - **Speed changes:** these time-stretch narration on the main thread, about 0.6–2.5 s per minute of narration.
-- **Not done:** no human listening test of voices, music or effects; no physical-phone test; no push or deployment (new credentials are needed).
+- **Not done:** no human listening test of voices, music or effects; no physical-phone test.
+- **Machine load during the hosted checks:** this Mac was heavily loaded (load average 20–40, screen recording running), so live synthesis was slower than the idle figures (a 3.8 s sentence took 10–13 s).
 
 ## 0.2.0 · 3D Concept Explorer (28 December 2026)
 

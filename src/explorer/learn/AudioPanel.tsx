@@ -96,9 +96,9 @@ export function AudioPanel({
   const describe =
     download ||
     (mode === 'sample'
-      ? `Speaking: ${speaker?.name ?? 'natural voice'}. A natural neural voice that runs on this device; it is also used in exported videos.`
+      ? `Speaking: ${speaker?.name ?? 'a natural voice'}. A natural neural voice that runs on this device; it is also used in exported videos.`
       : mode === 'live'
-        ? `Speaking: ${speaker?.name ?? 'system voice'} (system voice, live only). Choose a natural voice for the best sound and for videos.`
+        ? `Speaking: ${speaker ? speaker.name + ' (system voice, live only)' : 'a system voice (live only)'}. Choose a natural voice for the best sound and for videos.`
         : mode === 'checking'
           ? 'Checking voices…'
           : 'No speech voice is available in this browser. Subtitles still play.')

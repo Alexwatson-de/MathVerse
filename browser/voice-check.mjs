@@ -60,7 +60,7 @@ await panel.getByRole('radio', { name: 'Female', exact: true }).click()
 await panel.getByText('Speaking: Heart').waitFor({ timeout: 60000 })
 // System voice choice: the most natural system voice, never Albert.
 await panel.getByLabel('Speech engine').selectOption('system')
-await panel.getByText(/Speaking: .*system voice/).waitFor({ timeout: 10000 })
+await panel.getByText(/Speaking: (?!Heart\b)[A-Z][^(]*\(system voice/).waitFor({ timeout: 10000 })
 console.log('System →', await panel.locator('.hint').first().innerText())
 await page.screenshot({ path: 'artifacts/tmp-voice-panel.png' })
 await panel.getByLabel('Speech engine').selectOption('auto')

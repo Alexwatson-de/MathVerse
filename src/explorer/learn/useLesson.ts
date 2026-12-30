@@ -186,6 +186,8 @@ export function useLesson(o: LessonOptions) {
   const [voiceName, setVoiceName] = useState<{ name: string; kind: string } | null>(null)
   useEffect(() => {
     let on = true
+    // Forget the previous speaker at once, so the UI never pairs an old name with a new voice type.
+    setVoiceName(null)
     if (mode === 'checking') return
     const settings = mode === 'live' ? { ...voiceRef.current, engine: 'system' as const } : voiceRef.current
     svc
