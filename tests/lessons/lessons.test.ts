@@ -81,7 +81,8 @@ describe('lesson scripts', () => {
       const texts = [s.lead, s.question, s.result, s.application, s.summary, ...s.scenes.flatMap((sc) => details.map((d) => narrationFor(sc, d)))]
       for (const text of texts) for (const n of numbersIn(text)) expect(known.has(n) || known.has(n.replace('−', '')), `${id}: "${n}" in "${text}"`).toBe(true)
     }
-  })
+    // Samples every model densely (thousands of frames per concept): about 2 s idle, much more on a loaded machine.
+  }, 30_000)
 
   it('narration follows the parameters: changing them changes the spoken values', () => {
     const c = byId('projectile')!
