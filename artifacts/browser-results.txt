@@ -16,8 +16,8 @@ Running 70 tests using 2 workers
 [13/70] [chromium] › browser/explorer.pw.ts:136:1 › natural-language request builds a verified scene with validated parameters
 [14/70] [chromium] › browser/learn.pw.ts:143:3 › projectile: every lesson step shows its title, formula, key values, subtitles and a rendered scene
 [15/70] [chromium] › browser/explorer.pw.ts:150:1 › panels collapse, explanation levels switch, inspect objects, presets and guided paths
-[16/70] [chromium] › browser/explorer.pw.ts:194:1 › every concept builds, renders and releases its geometry
-[17/70] [chromium] › browser/learn.pw.ts:143:3 › derivative: every lesson step shows its title, formula, key values, subtitles and a rendered scene
+[16/70] [chromium] › browser/learn.pw.ts:143:3 › derivative: every lesson step shows its title, formula, key values, subtitles and a rendered scene
+[17/70] [chromium] › browser/explorer.pw.ts:194:1 › every concept builds, renders and releases its geometry
 [18/70] [chromium] › browser/learn.pw.ts:143:3 › riemann: every lesson step shows its title, formula, key values, subtitles and a rendered scene
 [19/70] [chromium] › browser/learn.pw.ts:143:3 › matrix-3d: every lesson step shows its title, formula, key values, subtitles and a rendered scene
 [20/70] [chromium] › browser/learn.pw.ts:143:3 › pendulum: every lesson step shows its title, formula, key values, subtitles and a rendered scene
@@ -42,43 +42,43 @@ Running 70 tests using 2 workers
 [39/70] [webkit] › browser/canvas.pw.ts:74:1 › hiding graphs, split, resizing, settings and presentation
 [40/70] [webkit] › browser/canvas.pw.ts:92:1 › discard stale estimates during edits and calculate intersections in a worker
 [41/70] [webkit] › browser/explorer.pw.ts:53:1 › opens on a playing 3D demonstration with the full library
-[42/70] [webkit] › browser/explorer.pw.ts:66:1 › timeline: pause, step, scrub, stages, speed, loop and restart stay synchronized
-[43/70] [webkit] › browser/explorer.pw.ts:101:1 › changing parameters while paused updates scene, equation and values, and persists
-[44/70] [webkit] › browser/explorer.pw.ts:118:1 › drag a point in the 3D scene to move along the curve
 [chromium] › browser/learn.pw.ts:193:1 › Create video: preview, edit the timeline, export one MP4 with picture and sound
 
 
 
 
-[45/70] [webkit] › browser/learn.pw.ts:80:1 › opens as a distraction-free lesson: large 3D view, one step, the formula and a few key values
-[46/70] [webkit] › browser/explorer.pw.ts:136:1 › natural-language request builds a verified scene with validated parameters
-[47/70] [webkit] › browser/learn.pw.ts:97:1 › lesson playback: subtitles follow the narration, pause/resume/seek/steps stay in sync
+[42/70] [webkit] › browser/learn.pw.ts:80:1 › opens as a distraction-free lesson: large 3D view, one step, the formula and a few key values
+[43/70] [webkit] › browser/explorer.pw.ts:66:1 › timeline: pause, step, scrub, stages, speed, loop and restart stay synchronized
+[44/70] [webkit] › browser/learn.pw.ts:97:1 › lesson playback: subtitles follow the narration, pause/resume/seek/steps stay in sync
+[45/70] [webkit] › browser/explorer.pw.ts:101:1 › changing parameters while paused updates scene, equation and values, and persists
+[46/70] [webkit] › browser/explorer.pw.ts:118:1 › drag a point in the 3D scene to move along the curve
+[47/70] [webkit] › browser/explorer.pw.ts:136:1 › natural-language request builds a verified scene with validated parameters
 [48/70] [webkit] › browser/explorer.pw.ts:150:1 › panels collapse, explanation levels switch, inspect objects, presets and guided paths
-[49/70] [webkit] › browser/explorer.pw.ts:194:1 › every concept builds, renders and releases its geometry
-[50/70] [webkit] › browser/learn.pw.ts:133:1 › live narration speaks words, never symbols, and waits for the voice
+[49/70] [webkit] › browser/learn.pw.ts:133:1 › live narration speaks words, never symbols, and waits for the voice
+[50/70] [webkit] › browser/explorer.pw.ts:194:1 › every concept builds, renders and releases its geometry
 [51/70] [webkit] › browser/learn.pw.ts:143:3 › projectile: every lesson step shows its title, formula, key values, subtitles and a rendered scene
 [52/70] [webkit] › browser/learn.pw.ts:143:3 › derivative: every lesson step shows its title, formula, key values, subtitles and a rendered scene
-[53/70] [webkit] › browser/learn.pw.ts:143:3 › riemann: every lesson step shows its title, formula, key values, subtitles and a rendered scene
-[54/70] [webkit] › browser/learn.pw.ts:143:3 › matrix-3d: every lesson step shows its title, formula, key values, subtitles and a rendered scene
-[55/70] [webkit] › browser/explorer.pw.ts:227:1 › the existing graphing workspace still works alongside the explorer
-[56/70] [webkit] › browser/studios.pw.ts:14:1 › calculus · tangent, area, removable singularity
-[57/70] [webkit] › browser/studios.pw.ts:31:1 › space · axes, live surfaces, solid sections and 4D
-[58/70] [webkit] › browser/studios.pw.ts:46:1 › matrix playback, vectors and geometric construction
-[59/70] [webkit] › browser/learn.pw.ts:143:3 › pendulum: every lesson step shows its title, formula, key values, subtitles and a rendered scene
-[60/70] [webkit] › browser/studios.pw.ts:63:1 › data, binomial and Monte Carlo experiment
-[61/70] [webkit] › browser/studios.pw.ts:75:1 › ODE solver, time step, pendulum and waves
-[62/70] [webkit] › browser/studios.pw.ts:90:1 › surgery, difference and time machine
-[63/70] [webkit] › browser/studios.pw.ts:103:1 › lessons, bookmark and notebook survive workspace navigation
-[64/70] [webkit] › browser/studios.pw.ts:119:1 › harmonics, audio playback and bounded PCM WAV download
-[65/70] [webkit] › browser/studios.pw.ts:130:1 › keyframe animation: scrub and export six rendered frames
-[66/70] [webkit] › browser/learn.pw.ts:176:1 › Present and Interactive modes: minimal controls, then every original tool
-[67/70] [webkit] › browser/studios.pw.ts:143:1 › local tutor · explicit send, unavailable response, fixture and no edits
-[68/70] [webkit] › browser/learn.pw.ts:193:1 › Create video: preview, edit the timeline, export one MP4 with picture and sound
-[69/70] [webkit] › browser/studios.pw.ts:168:1 › guided command input routes a volume problem and snapshots the solid
-[70/70] [webkit] › browser/studios.pw.ts:180:1 › GIF export is an actual animated image
-  Slow test file: [chromium] › browser/learn.pw.ts (8.9m)
-  Slow test file: [chromium] › browser/explorer.pw.ts (8.3m)
+[53/70] [webkit] › browser/explorer.pw.ts:227:1 › the existing graphing workspace still works alongside the explorer
+[54/70] [webkit] › browser/studios.pw.ts:14:1 › calculus · tangent, area, removable singularity
+[55/70] [webkit] › browser/studios.pw.ts:31:1 › space · axes, live surfaces, solid sections and 4D
+[56/70] [webkit] › browser/learn.pw.ts:143:3 › riemann: every lesson step shows its title, formula, key values, subtitles and a rendered scene
+[57/70] [webkit] › browser/studios.pw.ts:46:1 › matrix playback, vectors and geometric construction
+[58/70] [webkit] › browser/studios.pw.ts:63:1 › data, binomial and Monte Carlo experiment
+[59/70] [webkit] › browser/studios.pw.ts:75:1 › ODE solver, time step, pendulum and waves
+[60/70] [webkit] › browser/studios.pw.ts:90:1 › surgery, difference and time machine
+[61/70] [webkit] › browser/learn.pw.ts:143:3 › matrix-3d: every lesson step shows its title, formula, key values, subtitles and a rendered scene
+[62/70] [webkit] › browser/studios.pw.ts:103:1 › lessons, bookmark and notebook survive workspace navigation
+[63/70] [webkit] › browser/studios.pw.ts:119:1 › harmonics, audio playback and bounded PCM WAV download
+[64/70] [webkit] › browser/studios.pw.ts:130:1 › keyframe animation: scrub and export six rendered frames
+[65/70] [webkit] › browser/studios.pw.ts:143:1 › local tutor · explicit send, unavailable response, fixture and no edits
+[66/70] [webkit] › browser/studios.pw.ts:168:1 › guided command input routes a volume problem and snapshots the solid
+[67/70] [webkit] › browser/studios.pw.ts:180:1 › GIF export is an actual animated image
+[68/70] [webkit] › browser/learn.pw.ts:143:3 › pendulum: every lesson step shows its title, formula, key values, subtitles and a rendered scene
+[69/70] [webkit] › browser/learn.pw.ts:176:1 › Present and Interactive modes: minimal controls, then every original tool
+[70/70] [webkit] › browser/learn.pw.ts:193:1 › Create video: preview, edit the timeline, export one MP4 with picture and sound
+  Slow test file: [chromium] › browser/learn.pw.ts (8.1m)
+  Slow test file: [chromium] › browser/explorer.pw.ts (7.9m)
   Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
   1 skipped
-  69 passed (11.1m)
+  69 passed (9.9m)
 EXIT 0

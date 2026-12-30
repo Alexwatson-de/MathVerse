@@ -10,6 +10,9 @@
   - `coi-sw.js`, `tts/kokoro/*` (88 MB model) and the ORT runtime are served.
   - First visit in Chromium on the live URL: the page becomes cross-origin isolated through the service worker; the voice downloads (about 16 s), Heart narrates (Kokoro confirmed), Male → Michael, no novelty voices are offered, and there are 0 page errors.
   - The same check found that, right after switching to the system voice, the panel showed the previous voice's name for a moment ("Heart (system voice…)"). This is fixed in the next commit.
+- **Learn workflows against the live URL** (Chromium + WebKit) found two first-visit problems in Chromium, both fixed and verified locally on a server that, like GitHub Pages, sends no isolation headers (`scripts/static-serve.mjs`):
+  - **Lost clicks:** on the first visit the page reloads once when the isolation service worker takes control, and that reload discarded a quick click (the studio closed; the mode switch was lost). The page now stays hidden until that reload, which happens about 0.3 s after load. If it takes over 4 s the page is shown and the reload is skipped, so isolation starts on the next visit.
+  - **Studio never opened:** the video studio could hang on "Opening…" while the voice downloaded. Over a thousand per-chunk progress updates kept starving React's lower-priority job of showing the code-split studio, which is never forced through. The studio is no longer code-split (about 60 KB; the video encoder still loads only on export), and download progress now updates at most four times a second.
 
 ### Voice update (29 December 2026, after first listening)
 

@@ -8,15 +8,34 @@
     <title>MathVerse · Mathematical Canvas</title>
     <script>
       // Static hosts without COOP/COEP headers (GitHub Pages): a pass-through service worker adds them so
-      // the natural voice can use WebAssembly threads. Reloads once when it first takes control.
-      if (location.protocol === 'https:' && !self.crossOriginIsolated && !/^((?!chrome|android).)*safari/i.test(navigator.userAgent) && 'serviceWorker' in navigator && !sessionStorage.getItem('mv-coi')) {
-        navigator.serviceWorker.register('./coi-sw.js').then((r) => {
-          if (!navigator.serviceWorker.controller && (r.active || r.installing || r.waiting)) {
-            sessionStorage.setItem('mv-coi', '1')
-            navigator.serviceWorker.addEventListener('controllerchange', () => location.reload())
-          }
-        }, () => undefined)
-      }
+      // the natural voice can use WebAssembly threads. On the very first visit the page must reload once
+      // when the worker takes control; it stays hidden until then so no click is lost. If that takes
+      // longer than 4 s the page is shown and the reload is skipped (isolation then starts next visit).
+      ;(function () {
+        var sw = 'serviceWorker' in navigator && navigator.serviceWorker
+        var safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
+        if (!sw || !self.isSecureContext || self.crossOriginIsolated || safari) return
+        if (sw.controller || sessionStorage.getItem('mv-coi')) {
+          sw.register('./coi-sw.js').catch(function () {})
+          return
+        }
+        var root = document.documentElement
+        var shown = false
+        var show = function () {
+          shown = true
+          root.style.visibility = ''
+        }
+        root.style.visibility = 'hidden'
+        var timer = setTimeout(show, 4000)
+        sessionStorage.setItem('mv-coi', '1')
+        sw.addEventListener('controllerchange', function () {
+          if (!shown) location.reload()
+        })
+        sw.register('./coi-sw.js').catch(function () {
+          clearTimeout(timer)
+          show()
+        })
+      })()
     </script>
   </head>
   <body style="margin: 0; background: #101216">

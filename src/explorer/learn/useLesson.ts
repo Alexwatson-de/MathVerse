@@ -63,8 +63,20 @@ export function useLesson(o: LessonOptions) {
         setMode('sample')
         if (!pending) return
         setDownload({ loaded: 0, total: pending.bytes, stage: 'download', error: '' })
+        // Progress arrives once per network chunk (over a thousand times for the model): show it at most
+        // four times a second, plus every stage change, so the page is not re-rendered constantly.
+        let lastAt = 0
+        let lastStage = ''
+        const progress = (p: { loaded: number; total: number; stage: string }) => {
+          const now = performance.now()
+          const stage = p.stage === 'load' ? 'load' : 'download'
+          if (!on || (stage === lastStage && now - lastAt < 250 && p.loaded < p.total)) return
+          lastAt = now
+          lastStage = stage
+          setDownload({ loaded: p.loaded, total: p.total || pending.bytes, stage, error: '' })
+        }
         svc
-          .installVoice(pending.id, (p) => on && setDownload({ loaded: p.loaded, total: p.total || pending.bytes, stage: p.stage === 'load' ? 'load' : 'download', error: '' }))
+          .installVoice(pending.id, progress)
           .then(() => on && setDownload(null))
           .catch((e: unknown) => {
             if (!on) return

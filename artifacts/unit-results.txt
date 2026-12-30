@@ -1,87 +1,92 @@
 
  RUN  v5.1.2 /Users/softage/Designer Projects/starter/mathverse
 
- ✓ tests/lessons/lessons.test.ts (11 tests) 8456ms
-   ✓ lesson scripts (6)
-     ✓ every concept has a valid lesson that compiles: intro first, result last, application and lead present 1003ms
-     ✓ narration never states a number the model did not produce (all detail levels) 7123ms
- ✓ tests/concepts/contract.test.ts (575 tests) 19841ms
-   ✓ surface-flux (14)
-     ✓ default parameters: frames are pure functions of time 304ms
-     ✓ random parameters #1: scene updates, scrubs reproducibly and releases resources 396ms
-   ✓ gradient (14)
-     ✓ default parameters: scene updates, scrubs reproducibly and releases resources 301ms
- ✓ tests/audio/music-sfx.test.ts (16 tests) 13323ms
+ ✓ tests/audio/music-sfx.test.ts (16 tests) 14974ms
    ✓ music (7)
-     ✓ renders deterministically (identical to float rounding, no randomness) 6799ms
-     ✓ calm: stereo, exact length, −26 dBFS RMS, safe peak, gentle spectrum 1682ms
-     ✓ focus: stereo, exact length, −26 dBFS RMS, safe peak, gentle spectrum 2508ms
-     ✓ night: stereo, exact length, −26 dBFS RMS, safe peak, gentle spectrum 1885ms
- ✓ tests/audio/player.test.ts (14 tests) 6190ms
+     ✓ renders deterministically (identical to float rounding, no randomness) 7039ms
+     ✓ calm: stereo, exact length, −26 dBFS RMS, safe peak, gentle spectrum 2323ms
+     ✓ focus: stereo, exact length, −26 dBFS RMS, safe peak, gentle spectrum 3049ms
+     ✓ night: stereo, exact length, −26 dBFS RMS, safe peak, gentle spectrum 2010ms
+ ✓ tests/concepts/contract.test.ts (575 tests) 22187ms
+   ✓ normal-distribution (14)
+     ✓ default parameters: scene updates, scrubs reproducibly and releases resources 351ms
+     ✓ random parameters #1: scene updates, scrubs reproducibly and releases resources 439ms
+     ✓ random parameters #3: scene updates, scrubs reproducibly and releases resources 410ms
+   ✓ standing-waves (14)
+     ✓ random parameters #1: scene updates, scrubs reproducibly and releases resources 399ms
+   ✓ surface-flux (14)
+     ✓ default parameters: scene updates, scrubs reproducibly and releases resources 710ms
+     ✓ random parameters #1: scene updates, scrubs reproducibly and releases resources 640ms
+   ✓ gradient (14)
+     ✓ default parameters: scene updates, scrubs reproducibly and releases resources 390ms
+     ✓ random parameters #1: scene updates, scrubs reproducibly and releases resources 305ms
+     ✓ random parameters #3: scene updates, scrubs reproducibly and releases resources 419ms
+   ✓ fourier-series (14)
+     ✓ random parameters #3: scene updates, scrubs reproducibly and releases resources 341ms
+ ✓ tests/lessons/lessons.test.ts (11 tests) 8077ms
+   ✓ lesson scripts (6)
+     ✓ every concept has a valid lesson that compiles: intro first, result last, application and lead present 1248ms
+     ✓ narration never states a number the model did not produce (all detail levels) 6587ms
+ ✓ tests/audio/player.test.ts (14 tests) 5623ms
    ✓ live player (14)
-     ✓ load() prepares everything without starting sound; the clock sits at 0 1498ms
-     ✓ at speeds other than 1x, narration is stretched lazily: due clips now, later ones just ahead of time 839ms
-     ✓ changing the music track while playing swaps the bed at the current position 2349ms
-     ✓ backgroundMusic: load() resolves before the bed renders; the bed joins playback at the current position 1429ms
- ✓ tests/concepts/dynamics.test.ts (32 tests) 4079ms
-   ✓ dynamics registry (2)
-     ✓ exports the five concepts with durations of 20–60 s for defaults and random parameters 853ms
-     ✓ scenes keep finite transforms for random parameters (every option combination class) 1660ms
-   ✓ collisions (7)
-     ✓ three-cart event sequencing conserves momentum at every event and never lets carts pass through each other 424ms
+     ✓ load() prepares everything without starting sound; the clock sits at 0 1340ms
+     ✓ at speeds other than 1x, narration is stretched lazily: due clips now, later ones just ahead of time 827ms
+     ✓ changing the music track while playing swaps the bed at the current position 1484ms
+     ✓ backgroundMusic: load() resolves before the bed renders; the bed joins playback at the current position 1905ms
+ ✓ tests/audio/mixer.test.ts (17 tests) 4242ms
+   ✓ robustness (3)
+     ✓ limits a hot mix (everything at full volume, loud dense speech) to −1 dBFS 1613ms
+     ✓ renders mono, handles clips before 0 / past the end, cues outside the lesson and live-speech-only tracks 1118ms
 stderr | tests/video/timeline.test.ts
 Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
 
- ✓ tests/audio/mixer.test.ts (17 tests) 4450ms
-   ✓ robustness (3)
-     ✓ limits a hot mix (everything at full volume, loud dense speech) to −1 dBFS 1400ms
-     ✓ renders mono, handles clips before 0 / past the end, cues outside the lesson and live-speech-only tracks 1099ms
- ✓ tests/video/timeline.test.ts (13 tests) 3671ms
+ ✓ tests/concepts/dynamics.test.ts (32 tests) 4639ms
+   ✓ dynamics registry (2)
+     ✓ exports the five concepts with durations of 20–60 s for defaults and random parameters 927ms
+     ✓ scenes keep finite transforms for random parameters (every option combination class) 2088ms
+   ✓ collisions (7)
+     ✓ three-cart event sequencing conserves momentum at every event and never lets carts pass through each other 438ms
+ ✓ tests/video/timeline.test.ts (13 tests) 4095ms
    ✓ every video frame maps to a valid lesson state (10)
-     ✓ projectile 411ms
-     ✓ projectile (short) 427ms
-     ✓ riemann 323ms
-     ✓ riemann (short) 315ms
-     ✓ matrix-3d 446ms
-     ✓ matrix-3d (short) 372ms
-     ✓ pendulum 463ms
-     ✓ pendulum (short) 376ms
- ✓ tests/concepts/multivariable.test.ts (59 tests) 2494ms
+     ✓ projectile 525ms
+     ✓ projectile (short) 344ms
+     ✓ derivative 440ms
+     ✓ derivative (short) 308ms
+     ✓ riemann 376ms
+     ✓ riemann (short) 312ms
+     ✓ matrix-3d 469ms
+     ✓ matrix-3d (short) 366ms
+     ✓ pendulum 600ms
+     ✓ pendulum (short) 343ms
+ ✓ tests/concepts/multivariable.test.ts (59 tests) 2282ms
    ✓ contours (marching squares + regula falsi) (6)
-     ✓ scene floor contours lie on their levels (in scene coordinates) 392ms
- ✓ tests/concepts/advanced.test.ts (37 tests) 1915ms
+     ✓ scene floor contours lie on their levels (in scene coordinates) 351ms
+ ✓ tests/concepts/advanced.test.ts (37 tests) 1753ms
    ✓ surface flux and the divergence theorem (7)
-     ✓ closed forms agree with high-order quadrature (hemisphere 2πR³, plane patch, paraboloid, cylinder…) 340ms
-     ✓ divergence theorem: surface flux + lid flux = ∭ div F dV for every closable surface and field 398ms
- ✓ tests/narration/dsp.test.ts (23 tests) 823ms
- ✓ tests/concepts/geometry.test.ts (33 tests) 1451ms
+     ✓ divergence theorem: surface flux + lid flux = ∭ div F dV for every closable surface and field 322ms
+ ✓ tests/concepts/waves.test.ts (22 tests) 877ms
+ ✓ tests/concepts/geometry.test.ts (33 tests) 1341ms
    ✓ conic sections (5)
-     ✓ sampled intersection points lie on both the cone and the plane 717ms
- ✓ tests/narration/kokoro.test.ts (8 tests) 710ms
+     ✓ sampled intersection points lie on both the cone and the plane 684ms
+ ✓ tests/narration/dsp.test.ts (23 tests) 680ms
+ ✓ tests/concepts/calculus2.test.ts (24 tests) 782ms
+ ✓ tests/narration/kokoro.test.ts (8 tests) 792ms
    ✓ Kokoro text front end (6)
-     ✓ turns lesson narration into phonemes the model knows (real espeak-ng) 684ms
- ✓ tests/concepts/waves.test.ts (22 tests) 1104ms
- ✓ tests/narration/speech.test.ts (146 tests) 486ms
+     ✓ turns lesson narration into phonemes the model knows (real espeak-ng) 766ms
+ ✓ tests/concepts/linear.test.ts (43 tests) 635ms
+ ✓ tests/narration/speech.test.ts (146 tests) 463ms
    ✓ every concept stage speaks cleanly (3)
-     ✓ prose: no TeX, symbols or leaked values 355ms
- ✓ tests/concepts/calculus2.test.ts (24 tests) 764ms
- ✓ tests/concepts/linear.test.ts (43 tests) 598ms
- ✓ tests/lessons/controller.test.ts (7 tests) 251ms
- ✓ tests/lessons/compile.test.ts (10 tests) 95ms
+     ✓ prose: no TeX, symbols or leaked values 338ms
+ ✓ tests/lessons/controller.test.ts (7 tests) 260ms
+ ✓ tests/analysis.test.ts (37 tests) 505ms
+ ✓ tests/concepts/reference.test.ts (11 tests) 181ms
+ ✓ tests/studio.test.ts (7 tests) 124ms
+ ✓ tests/parser.test.ts (111 tests) 176ms
 AggregateError: 
     at internalConnectMultiple (node:net:1134:18)
     at afterConnectMultiple (node:net:1715:7) {
   code: 'ECONNREFUSED',
   [errors]: [
-    Error: connect ECONNREFUSED ::1:3000
-        at createConnectionError (node:net:1678:14)
-        at afterConnectMultiple (node:net:1708:16) {
-      errno: -61,
-      code: 'ECONNREFUSED',
-      syscall: 'connect',
-      address: '::1',
-      port: 3000
-    },
     Error: connect ECONNREFUSED 127.0.0.1:3000
         at createConnectionError (node:net:1678:14)
         at afterConnectMultiple (node:net:1708:16) {
@@ -90,35 +95,41 @@ AggregateError:
       syscall: 'connect',
       address: '127.0.0.1',
       port: 3000
+    },
+    Error: connect ECONNREFUSED ::1:3000
+        at createConnectionError (node:net:1678:14)
+        at afterConnectMultiple (node:net:1708:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3000
     }
   ]
 }
- ✓ tests/narration/support.test.ts (19 tests) 86ms
- ✓ tests/concepts/reference.test.ts (11 tests) 213ms
- ✓ tests/analysis.test.ts (37 tests) 412ms
- ✓ tests/studio.test.ts (7 tests) 111ms
- ✓ tests/library.test.ts (16 tests) 80ms
+ ✓ tests/narration/support.test.ts (19 tests) 120ms
+ ✓ tests/lessons/compile.test.ts (10 tests) 158ms
  ✓ tests/space.test.ts (8 tests) 55ms
- ✓ tests/parser.test.ts (111 tests) 186ms
- ✓ tests/narration/sentences.test.ts (24 tests) 17ms
+ ✓ tests/library.test.ts (16 tests) 117ms
  ✓ tests/video/layout.test.ts (21 tests) 27ms
- ✓ tests/audio/schedule.test.ts (12 tests) 21ms
+ ✓ tests/dyn.test.ts (5 tests) 17ms
+ ✓ tests/video/tex-fallback.test.ts (23 tests) 25ms
 stderr | tests/concepts/intent.test.ts
 Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
 
- ✓ tests/concepts/intent.test.ts (9 tests) 48ms
- ✓ tests/video/tex-fallback.test.ts (23 tests) 23ms
- ✓ tests/stats.test.ts (14 tests) 21ms
- ✓ tests/dyn.test.ts (5 tests) 25ms
- ✓ tests/narration/queue.test.ts (1 test) 10ms
- ✓ tests/lg.test.ts (7 tests) 12ms
- ✓ tests/motion.test.ts (4 tests) 16ms
+ ✓ tests/concepts/intent.test.ts (9 tests) 49ms
+ ✓ tests/audio/schedule.test.ts (12 tests) 21ms
+ ✓ tests/narration/sentences.test.ts (24 tests) 14ms
+ ✓ tests/stats.test.ts (14 tests) 19ms
+ ✓ tests/lg.test.ts (7 tests) 10ms
+ ✓ tests/motion.test.ts (4 tests) 14ms
+ ✓ tests/narration/queue.test.ts (1 test) 6ms
 
  Test Files  35 passed (35)
       Tests  1419 passed (1419)
-   Start at  09:31:41
-   Duration  51.78s (tests 76%, import 12%, environment 10%, transform 2%)
+   Start at  09:53:10
+   Duration  53.65s (tests 77%, import 12%, environment 10%, transform 2%)
 
-    Isolate  35 workers spawned · ~501ms startup each (spawn + environment, per file)
-             at least ~8.27s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  35 workers spawned · ~502ms startup each (spawn + environment, per file)
+             at least ~8.28s faster with isolate: false — reuses workers across files instead of one per file
 

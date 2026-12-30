@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { z } from 'zod'
 import {
   Play,
@@ -53,7 +53,9 @@ import { unreachableHint } from '../engine/tutor'
 import { KeyValues, DetailTables } from './Values'
 import { primaryLabels } from '../lessons/present'
 import { LearnView, ModeSwitch, type ExplorerMode } from './learn/LearnView'
-const VideoStudio = lazy(() => import('./studio/VideoStudio'))
+// Loaded with the explorer (about 60 KB; the video encoder itself still loads only on export). A lazy
+// Suspense boundary here could be starved by frequent updates (voice download progress) and never open.
+import VideoStudio from './studio/VideoStudio'
 import './explorer.css'
 import './learn/learn.css'
 
@@ -263,19 +265,7 @@ export default function Explorer({ p, patch, notify }: StudioProps) {
     values,
     notify,
   }
-  const studioView = studio && (
-    <Suspense
-      fallback={
-        <div className="mvStudio" aria-busy="true">
-          <div className="mv3dFallback">
-            <b>Opening the video studio…</b>
-          </div>
-        </div>
-      }
-    >
-      <VideoStudio concept={concept} values={values} close={() => showStudio(false)} notify={notify} quality={opts.quality} />
-    </Suspense>
-  )
+  const studioView = studio && <VideoStudio concept={concept} values={values} close={() => showStudio(false)} notify={notify} quality={opts.quality} />
 
   if (mode !== 'explore')
     return (

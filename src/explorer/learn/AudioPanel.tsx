@@ -106,7 +106,13 @@ export function AudioPanel({
   async function install(id: string) {
     setInstalling({ id, p: 0 })
     try {
-      await svc.installVoice(id, (p: Progress) => setInstalling({ id, p: p.total ? p.loaded / p.total : 0 }))
+      let lastAt = 0
+      await svc.installVoice(id, (p: Progress) => {
+        const now = performance.now()
+        if (now - lastAt < 250 && p.loaded < p.total) return // per-chunk progress, shown 4× a second
+        lastAt = now
+        setInstalling({ id, p: p.total ? p.loaded / p.total : 0 })
+      })
       set({ voice: id, engine: voice.engine === 'system' ? 'auto' : voice.engine })
       notify('Natural voice installed. Narration now works offline and in exported videos.')
     } catch (e) {
